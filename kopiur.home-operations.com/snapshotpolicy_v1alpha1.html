@@ -2075,17 +2075,17 @@ carry, and rejecting a stale one would make switching `copyMethod` between
   </div>
 </div>
 </details>
-<details class="prop" data-prop-row data-path="spec.sources[].pvcSelector.namespaceSelector" data-path-key="|spec|sources[]|pvcSelector|namespaceSelector|" data-parent-path="spec.sources[].pvcSelector" data-name="namespaceSelector" data-text="Restricts the search to specific namespaces; absent means the policy&#39;s own namespace.">
+<details class="prop" data-prop-row data-path="spec.sources[].pvcSelector.namespaceSelector" data-path-key="|spec|sources[]|pvcSelector|namespaceSelector|" data-parent-path="spec.sources[].pvcSelector" data-name="namespaceSelector" data-text="Namespace scope; only the policy&#39;s own namespace is allowed (a mover can only mount PVCs there).">
 <summary>
   <span class="prop-name">namespaceSelector</span>
   <span class="type-badge">object</span>
 </summary>
-<div class="prop-content"><div class="prop-desc">Restricts the search to specific namespaces; absent means the policy&#39;s own namespace.</div>
+<div class="prop-content"><div class="prop-desc">Namespace scope; only the policy&#39;s own namespace is allowed (a mover can only mount PVCs there).</div>
   <div class="prop-children">
-<div class="prop-leaf" data-prop-row data-path="spec.sources[].pvcSelector.namespaceSelector.matchNames" data-path-key="|spec|sources[]|pvcSelector|namespaceSelector|matchNames|" data-parent-path="spec.sources[].pvcSelector.namespaceSelector" data-name="matchNames" data-text="Exact namespace names to search; empty means the policy&#39;s own namespace.">
+<div class="prop-leaf" data-prop-row data-path="spec.sources[].pvcSelector.namespaceSelector.matchNames" data-path-key="|spec|sources[]|pvcSelector|namespaceSelector|matchNames|" data-parent-path="spec.sources[].pvcSelector.namespaceSelector" data-name="matchNames" data-text="Namespace names; may only name the policy&#39;s own namespace (empty means the same).">
   <span class="prop-name">matchNames</span>
   <span class="type-badge">[]string</span>
-  <div class="leaf-desc">Exact namespace names to search; empty means the policy&#39;s own namespace.
+  <div class="leaf-desc">Namespace names; may only name the policy&#39;s own namespace (empty means the same).
   </div>
 </div>
   </div>

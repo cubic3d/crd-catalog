@@ -1319,6 +1319,65 @@ minimum disk space needed (kopia default `false`).
 <div class="schema-constraint" title="enum: Fail, Continue"><span class="schema-constraint-label">enum:</span> <code class="schema-constraint-value">Fail, Continue</code></div></div>
   </div>
 </div>
+<div class="prop-leaf" data-prop-row data-path="spec.policy.onRepositoryUnavailable" data-path-key="|spec|policy|onRepositoryUnavailable|" data-parent-path="spec.policy" data-name="onRepositoryUnavailable" data-text="What to do when a restore&#39;s mover cannot reach the repository. Defaults to
+`Retry`, so an outage never leaves a restore-on-create PVC stuck `Pending`. enum: Retry, Fail">
+  <span class="prop-name">onRepositoryUnavailable</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">What to do when a restore&#39;s mover cannot reach the repository. Defaults to
+`Retry`, so an outage never leaves a restore-on-create PVC stuck `Pending`.<div class="leaf-constraints">
+<div class="schema-constraint" title="enum: Retry, Fail"><span class="schema-constraint-label">enum:</span> <code class="schema-constraint-value">Retry, Fail</code></div></div>
+  </div>
+</div>
+<details class="prop" data-prop-row data-path="spec.policy.repositoryRetry" data-path-key="|spec|policy|repositoryRetry|" data-parent-path="spec.policy" data-name="repositoryRetry" data-text="Limits and pacing for `onRepositoryUnavailable: Retry`. Absent means
+no attempt cap, no time limit, and a 30s backoff doubling to 10m.">
+<summary>
+  <span class="prop-name">repositoryRetry</span>
+  <span class="type-badge">object</span>
+</summary>
+<div class="prop-content"><div class="prop-desc">Limits and pacing for `onRepositoryUnavailable: Retry`. Absent means
+no attempt cap, no time limit, and a 30s backoff doubling to 10m.</div>
+  <div class="prop-children">
+<details class="prop" data-prop-row data-path="spec.policy.repositoryRetry.backoff" data-path-key="|spec|policy|repositoryRetry|backoff|" data-parent-path="spec.policy.repositoryRetry" data-name="backoff" data-text="Delay between attempts. Absent means `30s` doubling up to `10m`.">
+<summary>
+  <span class="prop-name">backoff</span>
+  <span class="type-badge">object</span>
+</summary>
+<div class="prop-content"><div class="prop-desc">Delay between attempts. Absent means `30s` doubling up to `10m`.</div>
+  <div class="prop-children">
+<div class="prop-leaf" data-prop-row data-path="spec.policy.repositoryRetry.backoff.initial" data-path-key="|spec|policy|repositoryRetry|backoff|initial|" data-parent-path="spec.policy.repositoryRetry.backoff" data-name="initial" data-text="Delay before the first retry (e.g. `30s`, the default).">
+  <span class="prop-name">initial</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">Delay before the first retry (e.g. `30s`, the default).
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.policy.repositoryRetry.backoff.max" data-path-key="|spec|policy|repositoryRetry|backoff|max|" data-parent-path="spec.policy.repositoryRetry.backoff" data-name="max" data-text="Longest delay between retries (e.g. `10m`, the default).">
+  <span class="prop-name">max</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">Longest delay between retries (e.g. `10m`, the default).
+  </div>
+</div>
+  </div>
+</div>
+</details>
+<div class="prop-leaf" data-prop-row data-path="spec.policy.repositoryRetry.maxAttempts" data-path-key="|spec|policy|repositoryRetry|maxAttempts|" data-parent-path="spec.policy.repositoryRetry" data-name="maxAttempts" data-text="Give up after this many failed attempts. Absent means no cap. format: uint32 minimum: 1">
+  <span class="prop-name">maxAttempts</span>
+  <span class="type-badge">integer</span>
+  <div class="leaf-desc">Give up after this many failed attempts. Absent means no cap.<div class="leaf-constraints">
+<div class="schema-constraint" title="format: uint32"><span class="schema-constraint-label">format:</span> <code class="schema-constraint-value">uint32</code></div></div><div class="leaf-constraints">
+<div class="schema-constraint" title="minimum: 1"><span class="schema-constraint-label">minimum:</span> <code class="schema-constraint-value">1</code></div></div>
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.policy.repositoryRetry.within" data-path-key="|spec|policy|repositoryRetry|within|" data-parent-path="spec.policy.repositoryRetry" data-name="within" data-text="Give up once this long has passed since the first failure (e.g. `6h`).
+Absent means no time limit.">
+  <span class="prop-name">within</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">Give up once this long has passed since the first failure (e.g. `6h`).
+Absent means no time limit.
+  </div>
+</div>
+  </div>
+</div>
+</details>
 <div class="prop-leaf" data-prop-row data-path="spec.policy.waitTimeout" data-path-key="|spec|policy|waitTimeout|" data-parent-path="spec.policy" data-name="waitTimeout" data-text="How long to wait for the source snapshot to appear before giving up (e.g. `5m`).">
   <span class="prop-name">waitTimeout</span>
   <span class="type-badge">string</span>
@@ -1793,6 +1852,34 @@ unknown keys — so every field any writer (controller or mover) puts under
 `claims.&lt;pvc&gt;` must exist on `RestoreClaimStatus`.
   </div>
 </div>
+<details class="prop" data-prop-row data-path="status.cleanup" data-path-key="|status|cleanup|" data-parent-path="status" data-name="cleanup" data-text="Cleanup bookkeeping: when the projected credential copy was last
+reclaimed. Cleared each time a new mover Job is launched.">
+<summary>
+  <span class="prop-name">cleanup</span>
+  <span class="type-badge">object</span>
+</summary>
+<div class="prop-content"><div class="prop-desc">Cleanup bookkeeping: when the projected credential copy was last
+reclaimed. Cleared each time a new mover Job is launched.</div>
+  <div class="prop-children">
+<div class="prop-leaf" data-prop-row data-path="status.cleanup.credsReapedAt" data-path-key="|status|cleanup|credsReapedAt|" data-parent-path="status.cleanup" data-name="credsReapedAt" data-text="When the run&#39;s projected credential Secrets were reclaimed (RFC 3339);
+absent until the reap has run. A projected copy is only needed while a mover
+Job can still load it via `envFrom`, but it is owner-ref&#39;d to this CR, which
+long outlives that Job — so without an explicit reap it would sit in the
+workload namespace holding live repository credentials until the CR is pruned
+(#240).">
+  <span class="prop-name">credsReapedAt</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">When the run&#39;s projected credential Secrets were reclaimed (RFC 3339);
+absent until the reap has run. A projected copy is only needed while a mover
+Job can still load it via `envFrom`, but it is owner-ref&#39;d to this CR, which
+long outlives that Job — so without an explicit reap it would sit in the
+workload namespace holding live repository credentials until the CR is pruned
+(#240).
+  </div>
+</div>
+  </div>
+</div>
+</details>
 <details class="prop" data-prop-row data-path="status.conditions" data-path-key="|status|conditions|" data-parent-path="status" data-name="conditions" data-text="Standard Kubernetes conditions carrying the human-readable status/reason.">
 <summary>
   <span class="prop-name">conditions</span>
@@ -2078,6 +2165,80 @@ occurred outside a kopia invocation.
   </div>
 </div>
 </details>
+<details class="prop" data-prop-row data-path="status.retry" data-path-key="|status|retry|" data-parent-path="status" data-name="retry" data-text="Retry bookkeeping for a direct restore whose mover could not reach the
+repository (`policy.onRepositoryUnavailable: Retry`). Absent for a
+populator restore, which tracks it per claim under `claims.&lt;pvc&gt;.retry`.">
+<summary>
+  <span class="prop-name">retry</span>
+  <span class="type-badge">object</span>
+</summary>
+<div class="prop-content"><div class="prop-desc">Retry bookkeeping for a direct restore whose mover could not reach the
+repository (`policy.onRepositoryUnavailable: Retry`). Absent for a
+populator restore, which tracks it per claim under `claims.&lt;pvc&gt;.retry`.</div>
+  <div class="prop-children">
+<div class="prop-leaf" data-prop-row data-path="status.retry.attempts" data-path-key="|status|retry|attempts|" data-parent-path="status.retry" data-name="attempts" data-text="Failed attempts counted so far. format: uint32 minimum: 0">
+  <span class="prop-name">attempts</span>
+  <span class="type-badge">integer</span>
+  <div class="leaf-desc">Failed attempts counted so far.<div class="leaf-constraints">
+<div class="schema-constraint" title="format: uint32"><span class="schema-constraint-label">format:</span> <code class="schema-constraint-value">uint32</code></div></div><div class="leaf-constraints">
+<div class="schema-constraint" title="minimum: 0"><span class="schema-constraint-label">minimum:</span> <code class="schema-constraint-value">0</code></div></div>
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="status.retry.countedJobUid" data-path-key="|status|retry|countedJobUid|" data-parent-path="status.retry" data-name="countedJobUid" data-text="`metadata.uid` of the mover Job whose failure `attempts` already
+includes, so the same failed Job is never counted twice.">
+  <span class="prop-name">countedJobUid</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">`metadata.uid` of the mover Job whose failure `attempts` already
+includes, so the same failed Job is never counted twice.
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="status.retry.firstFailedAt" data-path-key="|status|retry|firstFailedAt|" data-parent-path="status.retry" data-name="firstFailedAt" data-text="When the first counted attempt failed (RFC3339); `repositoryRetry.within`
+is measured from here.">
+  <span class="prop-name">firstFailedAt</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">When the first counted attempt failed (RFC3339); `repositoryRetry.within`
+is measured from here.
+  </div>
+</div>
+<details class="prop" data-prop-row data-path="status.retry.lastFailure" data-path-key="|status|retry|lastFailure|" data-parent-path="status.retry" data-name="lastFailure" data-text="Why the last attempt failed. Kept here because the failed Job and the
+mover&#39;s own failure detail are removed before the next attempt.">
+<summary>
+  <span class="prop-name">lastFailure</span>
+  <span class="type-badge">object</span>
+</summary>
+<div class="prop-content"><div class="prop-desc">Why the last attempt failed. Kept here because the failed Job and the
+mover&#39;s own failure detail are removed before the next attempt.</div>
+  <div class="prop-children">
+<div class="prop-leaf" data-prop-row data-path="status.retry.lastFailure.class" data-path-key="|status|retry|lastFailure|class|" data-parent-path="status.retry.lastFailure" data-name="class" data-text="The kopia error class (e.g. `RepositoryUnavailable`).">
+  <span class="prop-name">class</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">The kopia error class (e.g. `RepositoryUnavailable`).
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="status.retry.lastFailure.message" data-path-key="|status|retry|lastFailure|message|" data-parent-path="status.retry.lastFailure" data-name="message" data-text="A one-line description of the failure.">
+  <span class="prop-name">message</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">A one-line description of the failure.
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="status.retry.lastFailure.op" data-path-key="|status|retry|lastFailure|op|" data-parent-path="status.retry.lastFailure" data-name="op" data-text="The mover operation that failed (e.g. `repository connect`).">
+  <span class="prop-name">op</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">The mover operation that failed (e.g. `repository connect`).
+  </div>
+</div>
+  </div>
+</div>
+</details>
+<div class="prop-leaf" data-prop-row data-path="status.retry.nextAttemptAt" data-path-key="|status|retry|nextAttemptAt|" data-parent-path="status.retry" data-name="nextAttemptAt" data-text="The earliest time the next attempt may start (RFC3339).">
+  <span class="prop-name">nextAttemptAt</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">The earliest time the next attempt may start (RFC3339).
+  </div>
+</div>
+  </div>
+</div>
+</details>
 <div class="prop-leaf" data-prop-row data-path="status.sourceKind" data-path-key="|status|sourceKind|" data-parent-path="status" data-name="sourceKind" data-text="The pinned source kind (`SnapshotRef`/`FromPolicy`/`Identity`); backs the `SOURCE` printer column.">
   <span class="prop-name">sourceKind</span>
   <span class="type-badge">string</span>
@@ -2145,23 +2306,27 @@ occurred outside a kopia invocation.
 </div>
 </details>
 <div class="prop-leaf" data-prop-row data-path="status.waitPausedAt" data-path-key="|status|waitPausedAt|" data-parent-path="status" data-name="waitPausedAt" data-text="When the `policy.waitTimeout` window was PAUSED (RFC3339) because the
-repository was suspended (`spec.suspend: true`) while this restore — or
-one of its populator claims — was still waiting to launch. Set on the
-first suspended pass that finds an open window; on the first pass after
-the repository is resumed, every still-waiting anchor
+repository was suspended (`spec.suspend: true`) or not `Ready` (its
+backend unreachable) while this restore — or one of its populator
+claims — was still waiting to launch. Set on the first such pass that
+finds an open window; on the first pass after the repository is
+available again, every still-waiting anchor
 (`waitStartedAt`, and each unlaunched claim&#39;s `waitStartedAt`) is moved
 forward by the paused interval and this field is cleared, so time spent
-suspended never consumes the window. Absent when nothing is paused.">
+suspended or in an outage never consumes the window. Absent when nothing
+is paused.">
   <span class="prop-name">waitPausedAt</span>
   <span class="type-badge">string</span>
   <div class="leaf-desc">When the `policy.waitTimeout` window was PAUSED (RFC3339) because the
-repository was suspended (`spec.suspend: true`) while this restore — or
-one of its populator claims — was still waiting to launch. Set on the
-first suspended pass that finds an open window; on the first pass after
-the repository is resumed, every still-waiting anchor
+repository was suspended (`spec.suspend: true`) or not `Ready` (its
+backend unreachable) while this restore — or one of its populator
+claims — was still waiting to launch. Set on the first such pass that
+finds an open window; on the first pass after the repository is
+available again, every still-waiting anchor
 (`waitStartedAt`, and each unlaunched claim&#39;s `waitStartedAt`) is moved
 forward by the paused interval and this field is cleared, so time spent
-suspended never consumes the window. Absent when nothing is paused.
+suspended or in an outage never consumes the window. Absent when nothing
+is paused.
   </div>
 </div>
 <div class="prop-leaf" data-prop-row data-path="status.waitStartedAt" data-path-key="|status|waitStartedAt|" data-parent-path="status" data-name="waitStartedAt" data-text="When the `policy.waitTimeout` window OPENED (RFC3339) — the first reconcile on which

@@ -6661,10 +6661,30 @@ not settable through `spec.parameters`.
 <div class="schema-constraint" title="enum: Pending, Initializing, Ready, Degraded, Failed"><span class="schema-constraint-label">enum:</span> <code class="schema-constraint-value">Pending, Initializing, Ready, Degraded, Failed</code></div></div>
   </div>
 </div>
-<div class="prop-leaf" data-prop-row data-path="status.resolvedCredentialVersion" data-path-key="|status|resolvedCredentialVersion|" data-parent-path="status" data-name="resolvedCredentialVersion" data-text="`resourceVersion` of the password Secret observed at the last connect attempt.">
+<div class="prop-leaf" data-prop-row data-path="status.resolvedCredentialVersion" data-path-key="|status|resolvedCredentialVersion|" data-parent-path="status" data-name="resolvedCredentialVersion" data-text="`resourceVersion` of the password Secret the controller last connected with.
+
+A `filesystem` backend with no `volume` connects inside the controller, which
+records the version it read at every attempt, failed ones included. Every
+other backend connects in a mover Job, which records the version read just
+before that Job was created, and only when the Job connected. A repository
+that was already `Ready` before its mover connects recorded a version gets
+the Secret&#39;s current version on its next reconcile.
+
+Read it together with `phase` and `observedGeneration`: it proves a connect
+only while the repository is `Ready` for its current spec.">
   <span class="prop-name">resolvedCredentialVersion</span>
   <span class="type-badge">string</span>
-  <div class="leaf-desc">`resourceVersion` of the password Secret observed at the last connect attempt.
+  <div class="leaf-desc">`resourceVersion` of the password Secret the controller last connected with.
+
+A `filesystem` backend with no `volume` connects inside the controller, which
+records the version it read at every attempt, failed ones included. Every
+other backend connects in a mover Job, which records the version read just
+before that Job was created, and only when the Job connected. A repository
+that was already `Ready` before its mover connects recorded a version gets
+the Secret&#39;s current version on its next reconcile.
+
+Read it together with `phase` and `observedGeneration`: it proves a connect
+only while the repository is `Ready` for its current spec.
   </div>
 </div>
 <details class="prop" data-prop-row data-path="status.seed" data-path-key="|status|seed|" data-parent-path="status" data-name="seed" data-text="What the last seed attempt did (`spec.seed`); absent on a repository that
