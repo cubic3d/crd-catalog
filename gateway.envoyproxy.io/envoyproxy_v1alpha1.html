@@ -16910,7 +16910,7 @@ providers such as GCP.
 firewall rules on the platform providers load balancer. This is not guaranteed to be working as
 it happens outside of kubernetes and has to be supported and handled by the platform provider.
 This field may only be set for services with type LoadBalancer and will be cleared if the type
-is changed to any other type. maxItems: 64">
+is changed to any other type. maxItems: 512">
   <span class="prop-name">loadBalancerSourceRanges</span>
   <span class="type-badge">[]string</span>
   <div class="leaf-desc">LoadBalancerSourceRanges defines a list of allowed IP addresses which will be configured as
@@ -16918,7 +16918,7 @@ firewall rules on the platform providers load balancer. This is not guaranteed t
 it happens outside of kubernetes and has to be supported and handled by the platform provider.
 This field may only be set for services with type LoadBalancer and will be cleared if the type
 is changed to any other type.<div class="leaf-constraints">
-<div class="schema-constraint" title="maxItems: 64"><span class="schema-constraint-label">maxItems:</span> <code class="schema-constraint-value">64</code></div></div>
+<div class="schema-constraint" title="maxItems: 512"><span class="schema-constraint-label">maxItems:</span> <code class="schema-constraint-value">512</code></div></div>
   </div>
 </div>
 <div class="prop-leaf" data-prop-row data-path="spec.provider.kubernetes.envoyService.name" data-path-key="|spec|provider|kubernetes|envoyService|name|" data-parent-path="spec.provider.kubernetes.envoyService" data-name="name" data-text="Name of the service.
