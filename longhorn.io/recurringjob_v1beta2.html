@@ -513,6 +513,54 @@ Can be &#34;snapshot&#34;, &#34;snapshot-force-create&#34;, &#34;snapshot-cleanu
 </summary>
 <div class="prop-content"><div class="prop-desc">RecurringJobStatus defines the observed state of the Longhorn recurring job</div>
   <div class="prop-children">
+<details class="prop" data-prop-row data-path="status.conditions" data-path-key="|status|conditions|" data-parent-path="status" data-name="conditions" data-text="Records the outcome of the latest run of the recurring job.">
+<summary>
+  <span class="prop-name">conditions</span>
+  <span class="type-badge">[]object</span>
+</summary>
+<div class="prop-content"><div class="prop-desc">Records the outcome of the latest run of the recurring job.</div>
+  <div class="prop-children">
+<div class="prop-leaf" data-prop-row data-path="status.conditions[].lastProbeTime" data-path-key="|status|conditions[]|lastProbeTime|" data-parent-path="status.conditions" data-name="lastProbeTime" data-text="Last time we probed the condition.">
+  <span class="prop-name">lastProbeTime</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">Last time we probed the condition.
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="status.conditions[].lastTransitionTime" data-path-key="|status|conditions[]|lastTransitionTime|" data-parent-path="status.conditions" data-name="lastTransitionTime" data-text="Last time the condition transitioned from one status to another.">
+  <span class="prop-name">lastTransitionTime</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">Last time the condition transitioned from one status to another.
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="status.conditions[].message" data-path-key="|status|conditions[]|message|" data-parent-path="status.conditions" data-name="message" data-text="Human-readable message indicating details about last transition.">
+  <span class="prop-name">message</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">Human-readable message indicating details about last transition.
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="status.conditions[].reason" data-path-key="|status|conditions[]|reason|" data-parent-path="status.conditions" data-name="reason" data-text="Unique, one-word, CamelCase reason for the condition&#39;s last transition.">
+  <span class="prop-name">reason</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">Unique, one-word, CamelCase reason for the condition&#39;s last transition.
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="status.conditions[].status" data-path-key="|status|conditions[]|status|" data-parent-path="status.conditions" data-name="status" data-text="Status is the status of the condition.
+Can be True, False, Unknown.">
+  <span class="prop-name">status</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">Status is the status of the condition.
+Can be True, False, Unknown.
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="status.conditions[].type" data-path-key="|status|conditions[]|type|" data-parent-path="status.conditions" data-name="type" data-text="Type is the type of the condition.">
+  <span class="prop-name">type</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">Type is the type of the condition.
+  </div>
+</div>
+  </div>
+</div>
+</details>
 <div class="prop-leaf" data-prop-row data-path="status.executionCount" data-path-key="|status|executionCount|" data-parent-path="status" data-name="executionCount" data-text="The number of jobs that have been triggered.">
   <span class="prop-name">executionCount</span>
   <span class="type-badge">integer</span>

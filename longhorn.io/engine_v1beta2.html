@@ -666,6 +666,30 @@ Can be True, False, Unknown.
   <div class="leaf-desc">
   </div>
 </div>
+<div class="prop-leaf" data-prop-row data-path="status.engineRestoreError" data-path-key="|status|engineRestoreError|" data-parent-path="status" data-name="engineRestoreError" data-text="EngineRestoreError is set when a backup restore fails with an error
+that cannot be attributed to a current replica, for example when the
+backup target is unreachable or the replica that failed has already
+been removed from the engine. It is cleared when the next restore
+attempt starts, and set again if that attempt fails. Longhorn retries
+the restore within a time budget and then gives up. Only the V2 Data
+Engine reports it.
+
+Errors attributed to a current replica appear in that replica&#39;s
+RestoreStatus entry instead and fail only that replica.">
+  <span class="prop-name">engineRestoreError</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">EngineRestoreError is set when a backup restore fails with an error
+that cannot be attributed to a current replica, for example when the
+backup target is unreachable or the replica that failed has already
+been removed from the engine. It is cleared when the next restore
+attempt starts, and set again if that attempt fails. Longhorn retries
+the restore within a time budget and then gives up. Only the V2 Data
+Engine reports it.
+
+Errors attributed to a current replica appear in that replica&#39;s
+RestoreStatus entry instead and fail only that replica.
+  </div>
+</div>
 <div class="prop-leaf" data-prop-row data-path="status.instanceManagerName" data-path-key="|status|instanceManagerName|" data-parent-path="status" data-name="instanceManagerName" data-text="">
   <span class="prop-name">instanceManagerName</span>
   <span class="type-badge">string</span>

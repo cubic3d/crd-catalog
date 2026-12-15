@@ -482,6 +482,53 @@ or replaced. Absent resolves to `Retain`.<div class="leaf-constraints">
   </div>
 </div>
 </details>
+<details class="prop" data-prop-row data-path="spec.readiness" data-path-key="|spec|readiness|" data-parent-path="spec" data-name="readiness" data-text="Whether this schedule&#39;s `Ready` condition also reflects how its runs
+turn out. Absent means `mode: Reconciled` (runs are reported on the
+`LastRunSucceeded` condition but never make the schedule un-Ready). Set
+`mode: RunOutcome` when a GitOps health check should gate on the
+scheduled backups actually succeeding.">
+<summary>
+  <span class="prop-name">readiness</span>
+  <span class="type-badge">object</span>
+</summary>
+<div class="prop-content"><div class="prop-desc">Whether this schedule&#39;s `Ready` condition also reflects how its runs
+turn out. Absent means `mode: Reconciled` (runs are reported on the
+`LastRunSucceeded` condition but never make the schedule un-Ready). Set
+`mode: RunOutcome` when a GitOps health check should gate on the
+scheduled backups actually succeeding.</div>
+  <div class="prop-children">
+<div class="prop-leaf" data-prop-row data-path="spec.readiness.failureThreshold" data-path-key="|spec|readiness|failureThreshold|" data-parent-path="spec.readiness" data-name="failureThreshold" data-text="How many consecutive failed runs it takes before `Ready` goes `False`
+under `mode: RunOutcome` (a schedule counts slots; `Maintenance` counts
+quick and full runs separately). Default `1`: the first failure gates.
+Raise it to tolerate a flaky run or two before alerting. Ignored under
+`mode: Reconciled`; `LastRunSucceeded` always reports the latest run
+regardless of this value. Must be at least `1`. format: uint32 minimum: 1">
+  <span class="prop-name">failureThreshold</span>
+  <span class="type-badge">integer</span>
+  <div class="leaf-desc">How many consecutive failed runs it takes before `Ready` goes `False`
+under `mode: RunOutcome` (a schedule counts slots; `Maintenance` counts
+quick and full runs separately). Default `1`: the first failure gates.
+Raise it to tolerate a flaky run or two before alerting. Ignored under
+`mode: Reconciled`; `LastRunSucceeded` always reports the latest run
+regardless of this value. Must be at least `1`.<div class="leaf-constraints">
+<div class="schema-constraint" title="format: uint32"><span class="schema-constraint-label">format:</span> <code class="schema-constraint-value">uint32</code></div></div><div class="leaf-constraints">
+<div class="schema-constraint" title="minimum: 1"><span class="schema-constraint-label">minimum:</span> <code class="schema-constraint-value">1</code></div></div>
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.readiness.mode" data-path-key="|spec|readiness|mode|" data-parent-path="spec.readiness" data-name="mode" data-text="Whether run outcomes are folded into `Ready`. Default `Reconciled`
+(they are not; the `LastRunSucceeded` condition still reports them).
+Set `RunOutcome` to make GitOps health checks gate on runs succeeding. enum: Reconciled, RunOutcome">
+  <span class="prop-name">mode</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">Whether run outcomes are folded into `Ready`. Default `Reconciled`
+(they are not; the `LastRunSucceeded` condition still reports them).
+Set `RunOutcome` to make GitOps health checks gate on runs succeeding.<div class="leaf-constraints">
+<div class="schema-constraint" title="enum: Reconciled, RunOutcome"><span class="schema-constraint-label">enum:</span> <code class="schema-constraint-value">Reconciled, RunOutcome</code></div></div>
+  </div>
+</div>
+  </div>
+</div>
+</details>
 <details class="prop" data-prop-row data-path="spec.schedule" data-path-key="|spec|schedule|" data-parent-path="spec" data-name="schedule" data-text="Cron, jitter, timezone, and concurrency for the firing cadence.">
 <summary>
   <span class="prop-name">schedule</span>
@@ -601,6 +648,68 @@ or replaced. Absent resolves to `Retain`.<div class="leaf-constraints">
 <div class="schema-constraint" title="format: int64"><span class="schema-constraint-label">format:</span> <code class="schema-constraint-value">int64</code></div></div>
   </div>
 </div>
+<details class="prop" data-prop-row data-path="status.lastCompletedRun" data-path-key="|status|lastCompletedRun|" data-parent-path="status" data-name="lastCompletedRun" data-text="The newest firing whose `Snapshot`s have all finished, and how it turned
+out. A firing still in flight never replaces it. Absent until a firing
+completes.">
+<summary>
+  <span class="prop-name">lastCompletedRun</span>
+  <span class="type-badge">object</span>
+</summary>
+<div class="prop-content"><div class="prop-desc">The newest firing whose `Snapshot`s have all finished, and how it turned
+out. A firing still in flight never replaces it. Absent until a firing
+completes.</div>
+  <div class="prop-children">
+<div class="prop-leaf" data-prop-row data-path="status.lastCompletedRun.at" data-path-key="|status|lastCompletedRun|at|" data-parent-path="status.lastCompletedRun" data-name="at" data-text="The RFC3339 slot instant this firing was scheduled for (the same value
+`lastSchedule.at` records).">
+  <span class="prop-name">at</span>
+  <span class="type-badge">string</span> <span class="required-badge">required</span>
+  <div class="leaf-desc">The RFC3339 slot instant this firing was scheduled for (the same value
+`lastSchedule.at` records).
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="status.lastCompletedRun.completedAt" data-path-key="|status|lastCompletedRun|completedAt|" data-parent-path="status.lastCompletedRun" data-name="completedAt" data-text="RFC3339 instant the last of the firing&#39;s `Snapshot`s finished.">
+  <span class="prop-name">completedAt</span>
+  <span class="type-badge">string</span> <span class="required-badge">required</span>
+  <div class="leaf-desc">RFC3339 instant the last of the firing&#39;s `Snapshot`s finished.
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="status.lastCompletedRun.failed" data-path-key="|status|lastCompletedRun|failed|" data-parent-path="status.lastCompletedRun" data-name="failed" data-text="How many of the firing&#39;s `Snapshot`s failed. format: uint32 minimum: 0">
+  <span class="prop-name">failed</span>
+  <span class="type-badge">integer</span> <span class="required-badge">required</span>
+  <div class="leaf-desc">How many of the firing&#39;s `Snapshot`s failed.<div class="leaf-constraints">
+<div class="schema-constraint" title="format: uint32"><span class="schema-constraint-label">format:</span> <code class="schema-constraint-value">uint32</code></div></div><div class="leaf-constraints">
+<div class="schema-constraint" title="minimum: 0"><span class="schema-constraint-label">minimum:</span> <code class="schema-constraint-value">0</code></div></div>
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="status.lastCompletedRun.failedSnapshots" data-path-key="|status|lastCompletedRun|failedSnapshots|" data-parent-path="status.lastCompletedRun" data-name="failedSnapshots" data-text="Names of the failed `Snapshot`s, at most 10 (see `failed` for the
+total). maxItems: 10">
+  <span class="prop-name">failedSnapshots</span>
+  <span class="type-badge">[]string</span>
+  <div class="leaf-desc">Names of the failed `Snapshot`s, at most 10 (see `failed` for the
+total).<div class="leaf-constraints">
+<div class="schema-constraint" title="maxItems: 10"><span class="schema-constraint-label">maxItems:</span> <code class="schema-constraint-value">10</code></div></div>
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="status.lastCompletedRun.succeeded" data-path-key="|status|lastCompletedRun|succeeded|" data-parent-path="status.lastCompletedRun" data-name="succeeded" data-text="How many of the firing&#39;s `Snapshot`s succeeded. format: uint32 minimum: 0">
+  <span class="prop-name">succeeded</span>
+  <span class="type-badge">integer</span> <span class="required-badge">required</span>
+  <div class="leaf-desc">How many of the firing&#39;s `Snapshot`s succeeded.<div class="leaf-constraints">
+<div class="schema-constraint" title="format: uint32"><span class="schema-constraint-label">format:</span> <code class="schema-constraint-value">uint32</code></div></div><div class="leaf-constraints">
+<div class="schema-constraint" title="minimum: 0"><span class="schema-constraint-label">minimum:</span> <code class="schema-constraint-value">0</code></div></div>
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="status.lastCompletedRun.verdict" data-path-key="|status|lastCompletedRun|verdict|" data-parent-path="status.lastCompletedRun" data-name="verdict" data-text="`Succeeded` when every `Snapshot` of the firing succeeded (a no-change
+run counts as success), otherwise `Failed`. enum: Succeeded, Failed">
+  <span class="prop-name">verdict</span>
+  <span class="type-badge">string</span> <span class="required-badge">required</span>
+  <div class="leaf-desc">`Succeeded` when every `Snapshot` of the firing succeeded (a no-change
+run counts as success), otherwise `Failed`.<div class="leaf-constraints">
+<div class="schema-constraint" title="enum: Succeeded, Failed"><span class="schema-constraint-label">enum:</span> <code class="schema-constraint-value">Succeeded, Failed</code></div></div>
+  </div>
+</div>
+  </div>
+</div>
+</details>
 <details class="prop" data-prop-row data-path="status.lastSchedule" data-path-key="|status|lastSchedule|" data-parent-path="status" data-name="lastSchedule" data-text="Most recent firing (cron &#43; jitter, pinned).">
 <summary>
   <span class="prop-name">lastSchedule</span>

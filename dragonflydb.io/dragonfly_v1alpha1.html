@@ -7228,6 +7228,434 @@ More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/nam
   </div>
 </div>
 </details>
+<details class="prop" data-prop-row data-path="spec.authentication.ldap" data-path-key="|spec|authentication|ldap|" data-parent-path="spec.authentication" data-name="ldap" data-text="(Optional) Authenticate clients against an LDAP directory. The operator
+adds an auth sidecar container to every Dragonfly pod and makes Dragonfly
+delegate AUTH to it.
+Requires a Dragonfly image that supports the --auth_validate flags.">
+<summary>
+  <span class="prop-name">ldap</span>
+  <span class="type-badge">object</span>
+</summary>
+<div class="prop-content"><div class="prop-desc">(Optional) Authenticate clients against an LDAP directory. The operator
+adds an auth sidecar container to every Dragonfly pod and makes Dragonfly
+delegate AUTH to it.
+Requires a Dragonfly image that supports the --auth_validate flags.</div>
+  <div class="prop-children">
+<details class="prop" data-prop-row data-path="spec.authentication.ldap.groupMappings" data-path-key="|spec|authentication|ldap|groupMappings|" data-parent-path="spec.authentication.ldap" data-name="groupMappings" data-text="(Optional) Maps LDAP groups to Dragonfly ACL users. When set, a user is
+authenticated as the aclUser of the first mapping whose group it is a
+member of, and rejected when no mapping matches. When unset, the LDAP
+username is used as the ACL user.">
+<summary>
+  <span class="prop-name">groupMappings</span>
+  <span class="type-badge">[]object</span>
+</summary>
+<div class="prop-content"><div class="prop-desc">(Optional) Maps LDAP groups to Dragonfly ACL users. When set, a user is
+authenticated as the aclUser of the first mapping whose group it is a
+member of, and rejected when no mapping matches. When unset, the LDAP
+username is used as the ACL user.</div>
+  <div class="prop-children">
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.groupMappings[].aclUser" data-path-key="|spec|authentication|ldap|groupMappings[]|aclUser|" data-parent-path="spec.authentication.ldap.groupMappings" data-name="aclUser" data-text="Dragonfly ACL user the members of the group are authenticated as. minLength: 1">
+  <span class="prop-name">aclUser</span>
+  <span class="type-badge">string</span> <span class="required-badge">required</span>
+  <div class="leaf-desc">Dragonfly ACL user the members of the group are authenticated as.<div class="leaf-constraints">
+<div class="schema-constraint" title="minLength: 1"><span class="schema-constraint-label">minLength:</span> <code class="schema-constraint-value">1</code></div></div>
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.groupMappings[].groupDN" data-path-key="|spec|authentication|ldap|groupMappings[]|groupDN|" data-parent-path="spec.authentication.ldap.groupMappings" data-name="groupDN" data-text="DN of the LDAP group. minLength: 1">
+  <span class="prop-name">groupDN</span>
+  <span class="type-badge">string</span> <span class="required-badge">required</span>
+  <div class="leaf-desc">DN of the LDAP group.<div class="leaf-constraints">
+<div class="schema-constraint" title="minLength: 1"><span class="schema-constraint-label">minLength:</span> <code class="schema-constraint-value">1</code></div></div>
+  </div>
+</div>
+  </div>
+</div>
+</details>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.groupSearchAttribute" data-path-key="|spec|authentication|ldap|groupSearchAttribute|" data-parent-path="spec.authentication.ldap" data-name="groupSearchAttribute" data-text="(Optional) Group attribute compared with the DN of the user.
+Defaults to member.">
+  <span class="prop-name">groupSearchAttribute</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">(Optional) Group attribute compared with the DN of the user.
+Defaults to member.
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.groupSearchBaseDN" data-path-key="|spec|authentication|ldap|groupSearchBaseDN|" data-parent-path="spec.authentication.ldap" data-name="groupSearchBaseDN" data-text="(Optional) Base DN of the group search. Required with groupMappings.">
+  <span class="prop-name">groupSearchBaseDN</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">(Optional) Base DN of the group search. Required with groupMappings.
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.groupSearchDNAttribute" data-path-key="|spec|authentication|ldap|groupSearchDNAttribute|" data-parent-path="spec.authentication.ldap" data-name="groupSearchDNAttribute" data-text="(Optional) Attribute holding the DN of a group entry. Defaults to entryDN.">
+  <span class="prop-name">groupSearchDNAttribute</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">(Optional) Attribute holding the DN of a group entry. Defaults to entryDN.
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.groupSearchFilter" data-path-key="|spec|authentication|ldap|groupSearchFilter|" data-parent-path="spec.authentication.ldap" data-name="groupSearchFilter" data-text="(Optional) LDAP filter that group entries must match.
+Defaults to (objectClass=*).">
+  <span class="prop-name">groupSearchFilter</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">(Optional) LDAP filter that group entries must match.
+Defaults to (objectClass=*).
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.groupSearchScope" data-path-key="|spec|authentication|ldap|groupSearchScope|" data-parent-path="spec.authentication.ldap" data-name="groupSearchScope" data-text="(Optional) Scope of the group search. Defaults to sub. enum: base, one, sub">
+  <span class="prop-name">groupSearchScope</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">(Optional) Scope of the group search. Defaults to sub.<div class="leaf-constraints">
+<div class="schema-constraint" title="enum: base, one, sub"><span class="schema-constraint-label">enum:</span> <code class="schema-constraint-value">base, one, sub</code></div></div>
+  </div>
+</div>
+<details class="prop" data-prop-row data-path="spec.authentication.ldap.http" data-path-key="|spec|authentication|ldap|http|" data-parent-path="spec.authentication.ldap" data-name="http" data-text="(Optional) Settings of the HTTP server Dragonfly sends AUTH requests to.">
+<summary>
+  <span class="prop-name">http</span>
+  <span class="type-badge">object</span>
+</summary>
+<div class="prop-content"><div class="prop-desc">(Optional) Settings of the HTTP server Dragonfly sends AUTH requests to.</div>
+  <div class="prop-children">
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.http.idleTimeout" data-path-key="|spec|authentication|ldap|http|idleTimeout|" data-parent-path="spec.authentication.ldap.http" data-name="idleTimeout" data-text="(Optional) Time an idle keep-alive connection is kept open.
+Defaults to 10s.">
+  <span class="prop-name">idleTimeout</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">(Optional) Time an idle keep-alive connection is kept open.
+Defaults to 10s.
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.http.readHeaderTimeout" data-path-key="|spec|authentication|ldap|http|readHeaderTimeout|" data-parent-path="spec.authentication.ldap.http" data-name="readHeaderTimeout" data-text="(Optional) Time allowed to read the request headers. Defaults to 5s.">
+  <span class="prop-name">readHeaderTimeout</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">(Optional) Time allowed to read the request headers. Defaults to 5s.
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.http.readTimeout" data-path-key="|spec|authentication|ldap|http|readTimeout|" data-parent-path="spec.authentication.ldap.http" data-name="readTimeout" data-text="(Optional) Time allowed to read the whole request. Defaults to 10s.">
+  <span class="prop-name">readTimeout</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">(Optional) Time allowed to read the whole request. Defaults to 10s.
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.http.shutdownTimeout" data-path-key="|spec|authentication|ldap|http|shutdownTimeout|" data-parent-path="spec.authentication.ldap.http" data-name="shutdownTimeout" data-text="(Optional) Time allowed for in-flight requests to finish on shutdown.
+Defaults to 10s.">
+  <span class="prop-name">shutdownTimeout</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">(Optional) Time allowed for in-flight requests to finish on shutdown.
+Defaults to 10s.
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.http.writeTimeout" data-path-key="|spec|authentication|ldap|http|writeTimeout|" data-parent-path="spec.authentication.ldap.http" data-name="writeTimeout" data-text="(Optional) Time allowed to write the response. Defaults to 10s.">
+  <span class="prop-name">writeTimeout</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">(Optional) Time allowed to write the response. Defaults to 10s.
+  </div>
+</div>
+  </div>
+</div>
+</details>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.image" data-path-key="|spec|authentication|ldap|image|" data-parent-path="spec.authentication.ldap" data-name="image" data-text="(Optional) Image of the auth sidecar container. Defaults to the image
+published with the operator release,
+ghcr.io/dragonflydb/operator-auth-sidecar:&lt;operator version&gt;.">
+  <span class="prop-name">image</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">(Optional) Image of the auth sidecar container. Defaults to the image
+published with the operator release,
+ghcr.io/dragonflydb/operator-auth-sidecar:&lt;operator version&gt;.
+  </div>
+</div>
+<details class="prop" data-prop-row data-path="spec.authentication.ldap.resources" data-path-key="|spec|authentication|ldap|resources|" data-parent-path="spec.authentication.ldap" data-name="resources" data-text="(Optional) Auth sidecar container resource limits.">
+<summary>
+  <span class="prop-name">resources</span>
+  <span class="type-badge">object</span>
+</summary>
+<div class="prop-content"><div class="prop-desc">(Optional) Auth sidecar container resource limits.</div>
+  <div class="prop-children">
+<details class="prop" data-prop-row data-path="spec.authentication.ldap.resources.claims" data-path-key="|spec|authentication|ldap|resources|claims|" data-parent-path="spec.authentication.ldap.resources" data-name="claims" data-text="Claims lists the names of resources, defined in spec.resourceClaims,
+that are used by this container.
+
+This field depends on the
+DynamicResourceAllocation feature gate.
+
+This field is immutable. It can only be set for containers.">
+<summary>
+  <span class="prop-name">claims</span>
+  <span class="type-badge">[]object</span>
+</summary>
+<div class="prop-content"><div class="prop-desc">Claims lists the names of resources, defined in spec.resourceClaims,
+that are used by this container.
+
+This field depends on the
+DynamicResourceAllocation feature gate.
+
+This field is immutable. It can only be set for containers.</div>
+  <div class="prop-children">
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.resources.claims[].name" data-path-key="|spec|authentication|ldap|resources|claims[]|name|" data-parent-path="spec.authentication.ldap.resources.claims" data-name="name" data-text="Name must match the name of one entry in pod.spec.resourceClaims of
+the Pod where this field is used. It makes that resource available
+inside a container.">
+  <span class="prop-name">name</span>
+  <span class="type-badge">string</span> <span class="required-badge">required</span>
+  <div class="leaf-desc">Name must match the name of one entry in pod.spec.resourceClaims of
+the Pod where this field is used. It makes that resource available
+inside a container.
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.resources.claims[].request" data-path-key="|spec|authentication|ldap|resources|claims[]|request|" data-parent-path="spec.authentication.ldap.resources.claims" data-name="request" data-text="Request is the name chosen for a request in the referenced claim.
+If empty, everything from the claim is made available, otherwise
+only the result of this request.">
+  <span class="prop-name">request</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">Request is the name chosen for a request in the referenced claim.
+If empty, everything from the claim is made available, otherwise
+only the result of this request.
+  </div>
+</div>
+  </div>
+</div>
+</details>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.resources.limits" data-path-key="|spec|authentication|ldap|resources|limits|" data-parent-path="spec.authentication.ldap.resources" data-name="limits" data-text="Limits describes the maximum amount of compute resources allowed.
+More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/">
+  <span class="prop-name">limits</span>
+  <span class="type-badge">object</span>
+  <div class="leaf-desc">Limits describes the maximum amount of compute resources allowed.
+More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.resources.requests" data-path-key="|spec|authentication|ldap|resources|requests|" data-parent-path="spec.authentication.ldap.resources" data-name="requests" data-text="Requests describes the minimum amount of compute resources required.
+If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
+otherwise to an implementation-defined value. Requests cannot exceed Limits.
+More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/">
+  <span class="prop-name">requests</span>
+  <span class="type-badge">object</span>
+  <div class="leaf-desc">Requests describes the minimum amount of compute resources required.
+If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
+otherwise to an implementation-defined value. Requests cannot exceed Limits.
+More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+  </div>
+</div>
+  </div>
+</div>
+</details>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.searchBindDN" data-path-key="|spec|authentication|ldap|searchBindDN|" data-parent-path="spec.authentication.ldap" data-name="searchBindDN" data-text="DN the sidecar binds as to search for users and groups. minLength: 1">
+  <span class="prop-name">searchBindDN</span>
+  <span class="type-badge">string</span> <span class="required-badge">required</span>
+  <div class="leaf-desc">DN the sidecar binds as to search for users and groups.<div class="leaf-constraints">
+<div class="schema-constraint" title="minLength: 1"><span class="schema-constraint-label">minLength:</span> <code class="schema-constraint-value">1</code></div></div>
+  </div>
+</div>
+<details class="prop" data-prop-row data-path="spec.authentication.ldap.searchBindPasswordFromSecret" data-path-key="|spec|authentication|ldap|searchBindPasswordFromSecret|" data-parent-path="spec.authentication.ldap" data-name="searchBindPasswordFromSecret" data-text="Password of searchBindDN, as a reference to a specific Secret key.">
+<summary>
+  <span class="prop-name">searchBindPasswordFromSecret</span>
+  <span class="type-badge">object</span> <span class="required-badge">required</span>
+</summary>
+<div class="prop-content"><div class="prop-desc">Password of searchBindDN, as a reference to a specific Secret key.</div>
+  <div class="prop-children">
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.searchBindPasswordFromSecret.key" data-path-key="|spec|authentication|ldap|searchBindPasswordFromSecret|key|" data-parent-path="spec.authentication.ldap.searchBindPasswordFromSecret" data-name="key" data-text="The key of the secret to select from.  Must be a valid secret key.">
+  <span class="prop-name">key</span>
+  <span class="type-badge">string</span> <span class="required-badge">required</span>
+  <div class="leaf-desc">The key of the secret to select from.  Must be a valid secret key.
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.searchBindPasswordFromSecret.name" data-path-key="|spec|authentication|ldap|searchBindPasswordFromSecret|name|" data-parent-path="spec.authentication.ldap.searchBindPasswordFromSecret" data-name="name" data-text="Name of the referent.
+This field is effectively required, but due to backwards compatibility is
+allowed to be empty. Instances of this type with an empty value here are
+almost certainly wrong.
+More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names">
+  <span class="prop-name">name</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">Name of the referent.
+This field is effectively required, but due to backwards compatibility is
+allowed to be empty. Instances of this type with an empty value here are
+almost certainly wrong.
+More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.searchBindPasswordFromSecret.optional" data-path-key="|spec|authentication|ldap|searchBindPasswordFromSecret|optional|" data-parent-path="spec.authentication.ldap.searchBindPasswordFromSecret" data-name="optional" data-text="Specify whether the Secret or its key must be defined">
+  <span class="prop-name">optional</span>
+  <span class="type-badge">boolean</span>
+  <div class="leaf-desc">Specify whether the Secret or its key must be defined
+  </div>
+</div>
+  </div>
+</div>
+</details>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.servers" data-path-key="|spec|authentication|ldap|servers|" data-parent-path="spec.authentication.ldap" data-name="servers" data-text="URLs of the LDAP servers, using the ldap:// or ldaps:// scheme.
+Exactly one server is supported. minItems: 1 maxItems: 1">
+  <span class="prop-name">servers</span>
+  <span class="type-badge">[]string</span> <span class="required-badge">required</span>
+  <div class="leaf-desc">URLs of the LDAP servers, using the ldap:// or ldaps:// scheme.
+Exactly one server is supported.<div class="leaf-constraints">
+<div class="schema-constraint" title="minItems: 1"><span class="schema-constraint-label">minItems:</span> <code class="schema-constraint-value">1</code></div></div><div class="leaf-constraints">
+<div class="schema-constraint" title="maxItems: 1"><span class="schema-constraint-label">maxItems:</span> <code class="schema-constraint-value">1</code></div></div>
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.timeoutConnection" data-path-key="|spec|authentication|ldap|timeoutConnection|" data-parent-path="spec.authentication.ldap" data-name="timeoutConnection" data-text="(Optional) Timeout for connecting to the LDAP server. Defaults to 10s.">
+  <span class="prop-name">timeoutConnection</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">(Optional) Timeout for connecting to the LDAP server. Defaults to 10s.
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.timeoutLDAPOperation" data-path-key="|spec|authentication|ldap|timeoutLDAPOperation|" data-parent-path="spec.authentication.ldap" data-name="timeoutLDAPOperation" data-text="(Optional) Time limit of an LDAP search, at least 1s. Defaults to 10s.">
+  <span class="prop-name">timeoutLDAPOperation</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">(Optional) Time limit of an LDAP search, at least 1s. Defaults to 10s.
+  </div>
+</div>
+<details class="prop" data-prop-row data-path="spec.authentication.ldap.tlsCACertSecret" data-path-key="|spec|authentication|ldap|tlsCACertSecret|" data-parent-path="spec.authentication.ldap" data-name="tlsCACertSecret" data-text="(Optional) PEM encoded CA certificate used to verify the LDAP server,
+as a reference to a specific Secret key. It is trusted in addition to
+the system roots.">
+<summary>
+  <span class="prop-name">tlsCACertSecret</span>
+  <span class="type-badge">object</span>
+</summary>
+<div class="prop-content"><div class="prop-desc">(Optional) PEM encoded CA certificate used to verify the LDAP server,
+as a reference to a specific Secret key. It is trusted in addition to
+the system roots.</div>
+  <div class="prop-children">
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.tlsCACertSecret.key" data-path-key="|spec|authentication|ldap|tlsCACertSecret|key|" data-parent-path="spec.authentication.ldap.tlsCACertSecret" data-name="key" data-text="The key of the secret to select from.  Must be a valid secret key.">
+  <span class="prop-name">key</span>
+  <span class="type-badge">string</span> <span class="required-badge">required</span>
+  <div class="leaf-desc">The key of the secret to select from.  Must be a valid secret key.
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.tlsCACertSecret.name" data-path-key="|spec|authentication|ldap|tlsCACertSecret|name|" data-parent-path="spec.authentication.ldap.tlsCACertSecret" data-name="name" data-text="Name of the referent.
+This field is effectively required, but due to backwards compatibility is
+allowed to be empty. Instances of this type with an empty value here are
+almost certainly wrong.
+More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names">
+  <span class="prop-name">name</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">Name of the referent.
+This field is effectively required, but due to backwards compatibility is
+allowed to be empty. Instances of this type with an empty value here are
+almost certainly wrong.
+More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.tlsCACertSecret.optional" data-path-key="|spec|authentication|ldap|tlsCACertSecret|optional|" data-parent-path="spec.authentication.ldap.tlsCACertSecret" data-name="optional" data-text="Specify whether the Secret or its key must be defined">
+  <span class="prop-name">optional</span>
+  <span class="type-badge">boolean</span>
+  <div class="leaf-desc">Specify whether the Secret or its key must be defined
+  </div>
+</div>
+  </div>
+</div>
+</details>
+<details class="prop" data-prop-row data-path="spec.authentication.ldap.tlsCertSecret" data-path-key="|spec|authentication|ldap|tlsCertSecret|" data-parent-path="spec.authentication.ldap" data-name="tlsCertSecret" data-text="(Optional) PEM encoded client certificate presented to the LDAP server,
+as a reference to a specific Secret key. Requires tlsKeySecret.">
+<summary>
+  <span class="prop-name">tlsCertSecret</span>
+  <span class="type-badge">object</span>
+</summary>
+<div class="prop-content"><div class="prop-desc">(Optional) PEM encoded client certificate presented to the LDAP server,
+as a reference to a specific Secret key. Requires tlsKeySecret.</div>
+  <div class="prop-children">
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.tlsCertSecret.key" data-path-key="|spec|authentication|ldap|tlsCertSecret|key|" data-parent-path="spec.authentication.ldap.tlsCertSecret" data-name="key" data-text="The key of the secret to select from.  Must be a valid secret key.">
+  <span class="prop-name">key</span>
+  <span class="type-badge">string</span> <span class="required-badge">required</span>
+  <div class="leaf-desc">The key of the secret to select from.  Must be a valid secret key.
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.tlsCertSecret.name" data-path-key="|spec|authentication|ldap|tlsCertSecret|name|" data-parent-path="spec.authentication.ldap.tlsCertSecret" data-name="name" data-text="Name of the referent.
+This field is effectively required, but due to backwards compatibility is
+allowed to be empty. Instances of this type with an empty value here are
+almost certainly wrong.
+More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names">
+  <span class="prop-name">name</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">Name of the referent.
+This field is effectively required, but due to backwards compatibility is
+allowed to be empty. Instances of this type with an empty value here are
+almost certainly wrong.
+More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.tlsCertSecret.optional" data-path-key="|spec|authentication|ldap|tlsCertSecret|optional|" data-parent-path="spec.authentication.ldap.tlsCertSecret" data-name="optional" data-text="Specify whether the Secret or its key must be defined">
+  <span class="prop-name">optional</span>
+  <span class="type-badge">boolean</span>
+  <div class="leaf-desc">Specify whether the Secret or its key must be defined
+  </div>
+</div>
+  </div>
+</div>
+</details>
+<details class="prop" data-prop-row data-path="spec.authentication.ldap.tlsKeySecret" data-path-key="|spec|authentication|ldap|tlsKeySecret|" data-parent-path="spec.authentication.ldap" data-name="tlsKeySecret" data-text="(Optional) PEM encoded private key of the client certificate, as a
+reference to a specific Secret key. Requires tlsCertSecret.">
+<summary>
+  <span class="prop-name">tlsKeySecret</span>
+  <span class="type-badge">object</span>
+</summary>
+<div class="prop-content"><div class="prop-desc">(Optional) PEM encoded private key of the client certificate, as a
+reference to a specific Secret key. Requires tlsCertSecret.</div>
+  <div class="prop-children">
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.tlsKeySecret.key" data-path-key="|spec|authentication|ldap|tlsKeySecret|key|" data-parent-path="spec.authentication.ldap.tlsKeySecret" data-name="key" data-text="The key of the secret to select from.  Must be a valid secret key.">
+  <span class="prop-name">key</span>
+  <span class="type-badge">string</span> <span class="required-badge">required</span>
+  <div class="leaf-desc">The key of the secret to select from.  Must be a valid secret key.
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.tlsKeySecret.name" data-path-key="|spec|authentication|ldap|tlsKeySecret|name|" data-parent-path="spec.authentication.ldap.tlsKeySecret" data-name="name" data-text="Name of the referent.
+This field is effectively required, but due to backwards compatibility is
+allowed to be empty. Instances of this type with an empty value here are
+almost certainly wrong.
+More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names">
+  <span class="prop-name">name</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">Name of the referent.
+This field is effectively required, but due to backwards compatibility is
+allowed to be empty. Instances of this type with an empty value here are
+almost certainly wrong.
+More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.tlsKeySecret.optional" data-path-key="|spec|authentication|ldap|tlsKeySecret|optional|" data-parent-path="spec.authentication.ldap.tlsKeySecret" data-name="optional" data-text="Specify whether the Secret or its key must be defined">
+  <span class="prop-name">optional</span>
+  <span class="type-badge">boolean</span>
+  <div class="leaf-desc">Specify whether the Secret or its key must be defined
+  </div>
+</div>
+  </div>
+</div>
+</details>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.useStartTLS" data-path-key="|spec|authentication|ldap|useStartTLS|" data-parent-path="spec.authentication.ldap" data-name="useStartTLS" data-text="(Optional) Upgrade ldap:// connections with StartTLS.">
+  <span class="prop-name">useStartTLS</span>
+  <span class="type-badge">boolean</span>
+  <div class="leaf-desc">(Optional) Upgrade ldap:// connections with StartTLS.
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.userSearchAttribute" data-path-key="|spec|authentication|ldap|userSearchAttribute|" data-parent-path="spec.authentication.ldap" data-name="userSearchAttribute" data-text="(Optional) Attribute compared with the username. Defaults to uid.">
+  <span class="prop-name">userSearchAttribute</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">(Optional) Attribute compared with the username. Defaults to uid.
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.userSearchBaseDN" data-path-key="|spec|authentication|ldap|userSearchBaseDN|" data-parent-path="spec.authentication.ldap" data-name="userSearchBaseDN" data-text="Base DN of the user search. minLength: 1">
+  <span class="prop-name">userSearchBaseDN</span>
+  <span class="type-badge">string</span> <span class="required-badge">required</span>
+  <div class="leaf-desc">Base DN of the user search.<div class="leaf-constraints">
+<div class="schema-constraint" title="minLength: 1"><span class="schema-constraint-label">minLength:</span> <code class="schema-constraint-value">1</code></div></div>
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.userSearchDNAttribute" data-path-key="|spec|authentication|ldap|userSearchDNAttribute|" data-parent-path="spec.authentication.ldap" data-name="userSearchDNAttribute" data-text="(Optional) Attribute holding the DN of a user entry. Defaults to entryDN.">
+  <span class="prop-name">userSearchDNAttribute</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">(Optional) Attribute holding the DN of a user entry. Defaults to entryDN.
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.userSearchFilter" data-path-key="|spec|authentication|ldap|userSearchFilter|" data-parent-path="spec.authentication.ldap" data-name="userSearchFilter" data-text="(Optional) LDAP filter that user entries must match.
+Defaults to (objectClass=*).">
+  <span class="prop-name">userSearchFilter</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">(Optional) LDAP filter that user entries must match.
+Defaults to (objectClass=*).
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.authentication.ldap.userSearchScope" data-path-key="|spec|authentication|ldap|userSearchScope|" data-parent-path="spec.authentication.ldap" data-name="userSearchScope" data-text="(Optional) Scope of the user search. Defaults to sub. enum: base, one, sub">
+  <span class="prop-name">userSearchScope</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">(Optional) Scope of the user search. Defaults to sub.<div class="leaf-constraints">
+<div class="schema-constraint" title="enum: base, one, sub"><span class="schema-constraint-label">enum:</span> <code class="schema-constraint-value">base, one, sub</code></div></div>
+  </div>
+</div>
+  </div>
+</div>
+</details>
 <details class="prop" data-prop-row data-path="spec.authentication.passwordFromSecret" data-path-key="|spec|authentication|passwordFromSecret|" data-parent-path="spec.authentication" data-name="passwordFromSecret" data-text="(Optional) Dragonfly Password from Secret as a reference to a specific key">
 <summary>
   <span class="prop-name">passwordFromSecret</span>
@@ -10344,6 +10772,20 @@ Cannot be updated.
 </summary>
 <div class="prop-content"><div class="prop-desc">(Optional) Dragonfly Pod Disruption Budget configuration</div>
   <div class="prop-children">
+<div class="prop-leaf" data-prop-row data-path="spec.pdb.enabled" data-path-key="|spec|pdb|enabled|" data-parent-path="spec.pdb" data-name="enabled" data-text="(Optional) Whether the operator creates a PodDisruptionBudget for this
+instance. Defaults to true. Set false to manage disruption budgets
+outside the operator, for example one budget for the master pod and
+another for the replicas: the operator&#39;s budget selects every pod, and a
+pod selected by more than one budget cannot be evicted at all.">
+  <span class="prop-name">enabled</span>
+  <span class="type-badge">boolean</span>
+  <div class="leaf-desc">(Optional) Whether the operator creates a PodDisruptionBudget for this
+instance. Defaults to true. Set false to manage disruption budgets
+outside the operator, for example one budget for the master pod and
+another for the replicas: the operator&#39;s budget selects every pod, and a
+pod selected by more than one budget cannot be evicted at all.
+  </div>
+</div>
 <div class="prop-leaf" data-prop-row data-path="spec.pdb.maxUnavailable" data-path-key="|spec|pdb|maxUnavailable|" data-parent-path="spec.pdb" data-name="maxUnavailable" data-text="(Optional) Maximum number of Dragonfly pods that can be unavailable during voluntary disruptions.
 Accepts an absolute number (e.g. &#34;1&#34;) or a percentage of total pods (e.g. &#34;25%&#34;).
 Cannot be used together with MinAvailable; only one of maxUnavailable or minAvailable should be set.">
@@ -11299,6 +11741,18 @@ Value of Filesystem is implied when not included in claim spec.
   </div>
 </div>
 </details>
+<div class="prop-leaf" data-prop-row data-path="spec.terminationGracePeriodSeconds" data-path-key="|spec|terminationGracePeriodSeconds|" data-parent-path="spec" data-name="terminationGracePeriodSeconds" data-text="(Optional) Duration in seconds the Dragonfly pod needs to terminate gracefully.
+Raise it when the shutdown snapshot of a large dataset needs more than the
+Kubernetes default of 30 seconds. Defaults to the Kubernetes default when unset. format: int64 minimum: 0">
+  <span class="prop-name">terminationGracePeriodSeconds</span>
+  <span class="type-badge">integer</span>
+  <div class="leaf-desc">(Optional) Duration in seconds the Dragonfly pod needs to terminate gracefully.
+Raise it when the shutdown snapshot of a large dataset needs more than the
+Kubernetes default of 30 seconds. Defaults to the Kubernetes default when unset.<div class="leaf-constraints">
+<div class="schema-constraint" title="format: int64"><span class="schema-constraint-label">format:</span> <code class="schema-constraint-value">int64</code></div></div><div class="leaf-constraints">
+<div class="schema-constraint" title="minimum: 0"><span class="schema-constraint-label">minimum:</span> <code class="schema-constraint-value">0</code></div></div>
+  </div>
+</div>
 <details class="prop" data-prop-row data-path="spec.tiering" data-path-key="|spec|tiering|" data-parent-path="spec" data-name="tiering" data-text="(Optional) Dragonfly SSD Tiering configuration">
 <summary>
   <span class="prop-name">tiering</span>

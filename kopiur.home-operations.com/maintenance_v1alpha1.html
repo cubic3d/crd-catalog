@@ -2024,6 +2024,53 @@ foreign owner.
   </div>
 </div>
 </details>
+<details class="prop" data-prop-row data-path="spec.readiness" data-path-key="|spec|readiness|" data-parent-path="spec" data-name="readiness" data-text="Whether this `Maintenance`&#39;s `Ready` condition also reflects how its
+runs turn out. Absent means `mode: Reconciled` (runs are reported on the
+`LastRunSucceeded` condition but never make it un-Ready). Set
+`mode: RunOutcome` when a health check should gate on maintenance
+actually succeeding; quick and full runs count failures separately.">
+<summary>
+  <span class="prop-name">readiness</span>
+  <span class="type-badge">object</span>
+</summary>
+<div class="prop-content"><div class="prop-desc">Whether this `Maintenance`&#39;s `Ready` condition also reflects how its
+runs turn out. Absent means `mode: Reconciled` (runs are reported on the
+`LastRunSucceeded` condition but never make it un-Ready). Set
+`mode: RunOutcome` when a health check should gate on maintenance
+actually succeeding; quick and full runs count failures separately.</div>
+  <div class="prop-children">
+<div class="prop-leaf" data-prop-row data-path="spec.readiness.failureThreshold" data-path-key="|spec|readiness|failureThreshold|" data-parent-path="spec.readiness" data-name="failureThreshold" data-text="How many consecutive failed runs it takes before `Ready` goes `False`
+under `mode: RunOutcome` (a schedule counts slots; `Maintenance` counts
+quick and full runs separately). Default `1`: the first failure gates.
+Raise it to tolerate a flaky run or two before alerting. Ignored under
+`mode: Reconciled`; `LastRunSucceeded` always reports the latest run
+regardless of this value. Must be at least `1`. format: uint32 minimum: 1">
+  <span class="prop-name">failureThreshold</span>
+  <span class="type-badge">integer</span>
+  <div class="leaf-desc">How many consecutive failed runs it takes before `Ready` goes `False`
+under `mode: RunOutcome` (a schedule counts slots; `Maintenance` counts
+quick and full runs separately). Default `1`: the first failure gates.
+Raise it to tolerate a flaky run or two before alerting. Ignored under
+`mode: Reconciled`; `LastRunSucceeded` always reports the latest run
+regardless of this value. Must be at least `1`.<div class="leaf-constraints">
+<div class="schema-constraint" title="format: uint32"><span class="schema-constraint-label">format:</span> <code class="schema-constraint-value">uint32</code></div></div><div class="leaf-constraints">
+<div class="schema-constraint" title="minimum: 1"><span class="schema-constraint-label">minimum:</span> <code class="schema-constraint-value">1</code></div></div>
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="spec.readiness.mode" data-path-key="|spec|readiness|mode|" data-parent-path="spec.readiness" data-name="mode" data-text="Whether run outcomes are folded into `Ready`. Default `Reconciled`
+(they are not; the `LastRunSucceeded` condition still reports them).
+Set `RunOutcome` to make GitOps health checks gate on runs succeeding. enum: Reconciled, RunOutcome">
+  <span class="prop-name">mode</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">Whether run outcomes are folded into `Ready`. Default `Reconciled`
+(they are not; the `LastRunSucceeded` condition still reports them).
+Set `RunOutcome` to make GitOps health checks gate on runs succeeding.<div class="leaf-constraints">
+<div class="schema-constraint" title="enum: Reconciled, RunOutcome"><span class="schema-constraint-label">enum:</span> <code class="schema-constraint-value">Reconciled, RunOutcome</code></div></div>
+  </div>
+</div>
+  </div>
+</div>
+</details>
 <details class="prop" data-prop-row data-path="spec.repository" data-path-key="|spec|repository|" data-parent-path="spec" data-name="repository" data-text="Reference to the `Repository` or `ClusterRepository` to maintain.">
 <summary>
   <span class="prop-name">repository</span>
@@ -2230,6 +2277,13 @@ never &#34;unknown&#34;.<div class="leaf-constraints">
   <div class="leaf-desc">RFC3339 instant the controller last observed this kind&#39;s per-slot Job reach terminal success.
   </div>
 </div>
+<div class="prop-leaf" data-prop-row data-path="status.full.lastOutcome" data-path-key="|status|full|lastOutcome|" data-parent-path="status.full" data-name="lastOutcome" data-text="How a completed run turned out: `Succeeded` (including a no-change run) or `Failed`. Closed enum. enum: Succeeded, Failed">
+  <span class="prop-name">lastOutcome</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">How a completed run turned out: `Succeeded` (including a no-change run) or `Failed`. Closed enum.<div class="leaf-constraints">
+<div class="schema-constraint" title="enum: Succeeded, Failed"><span class="schema-constraint-label">enum:</span> <code class="schema-constraint-value">Succeeded, Failed</code></div></div>
+  </div>
+</div>
 <div class="prop-leaf" data-prop-row data-path="status.full.lastRunAt" data-path-key="|status|full|lastRunAt|" data-parent-path="status.full" data-name="lastRunAt" data-text="RFC3339 instant of the most recent run of this kind.">
   <span class="prop-name">lastRunAt</span>
   <span class="type-badge">string</span>
@@ -2380,6 +2434,13 @@ never &#34;unknown&#34;.<div class="leaf-constraints">
   <span class="prop-name">lastHandledAt</span>
   <span class="type-badge">string</span>
   <div class="leaf-desc">RFC3339 instant the controller last observed this kind&#39;s per-slot Job reach terminal success.
+  </div>
+</div>
+<div class="prop-leaf" data-prop-row data-path="status.quick.lastOutcome" data-path-key="|status|quick|lastOutcome|" data-parent-path="status.quick" data-name="lastOutcome" data-text="How a completed run turned out: `Succeeded` (including a no-change run) or `Failed`. Closed enum. enum: Succeeded, Failed">
+  <span class="prop-name">lastOutcome</span>
+  <span class="type-badge">string</span>
+  <div class="leaf-desc">How a completed run turned out: `Succeeded` (including a no-change run) or `Failed`. Closed enum.<div class="leaf-constraints">
+<div class="schema-constraint" title="enum: Succeeded, Failed"><span class="schema-constraint-label">enum:</span> <code class="schema-constraint-value">Succeeded, Failed</code></div></div>
   </div>
 </div>
 <div class="prop-leaf" data-prop-row data-path="status.quick.lastRunAt" data-path-key="|status|quick|lastRunAt|" data-parent-path="status.quick" data-name="lastRunAt" data-text="RFC3339 instant of the most recent run of this kind.">
