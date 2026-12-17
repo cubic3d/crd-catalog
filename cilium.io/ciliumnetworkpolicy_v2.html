@@ -666,20 +666,30 @@ operator is &#34;In&#34;, and the values array contains only &#34;value&#34;. Th
   </div>
 </div>
 </details>
-<div class="prop-leaf" data-prop-row data-path="spec.egress[].toCIDRSet[].except" data-path-key="|spec|egress[]|toCIDRSet[]|except|" data-parent-path="spec.egress[].toCIDRSet" data-name="except" data-text="ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
-is not allowed to initiate connections to. These CIDR prefixes should be
-contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
-supported yet.
-These exceptions are only applied to the Cidr in this CIDRRule, and do not
-apply to any other CIDR prefixes in any other CIDRRules.">
+<div class="prop-leaf" data-prop-row data-path="spec.egress[].toCIDRSet[].except" data-path-key="|spec|egress[]|toCIDRSet[]|except|" data-parent-path="spec.egress[].toCIDRSet" data-name="except" data-text="ExceptCIDRs is a list of IP blocks that this rule does not match, even
+though they fall within Cidr or the selected CiliumCIDRGroups.
+
+With Cidr, each entry must be contained within the prefix.
+With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
+every selected group without strict validation against prefixes in
+referenced objects: an entry outside the groups has no effect,
+and an entry that covers a group CIDR removes all of it.
+
+Exceptions apply only to this CIDRRule. Other rules can still match the
+same IP blocks.">
   <span class="prop-name">except</span>
   <span class="type-badge">[]string</span>
-  <div class="leaf-desc">ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
-is not allowed to initiate connections to. These CIDR prefixes should be
-contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
-supported yet.
-These exceptions are only applied to the Cidr in this CIDRRule, and do not
-apply to any other CIDR prefixes in any other CIDRRules.
+  <div class="leaf-desc">ExceptCIDRs is a list of IP blocks that this rule does not match, even
+though they fall within Cidr or the selected CiliumCIDRGroups.
+
+With Cidr, each entry must be contained within the prefix.
+With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
+every selected group without strict validation against prefixes in
+referenced objects: an entry outside the groups has no effect,
+and an entry that covers a group CIDR removes all of it.
+
+Exceptions apply only to this CIDRRule. Other rules can still match the
+same IP blocks.
   </div>
 </div>
   </div>
@@ -1179,10 +1189,12 @@ exist.
 <div class="prop-content"><div class="prop-desc">Ports is a list of L4 port/protocol</div><div class="prop-constraints">
 <div class="schema-constraint" title="maxItems: 40"><span class="schema-constraint-label">maxItems:</span> <code class="schema-constraint-value">40</code></div></div>
   <div class="prop-children">
-<div class="prop-leaf" data-prop-row data-path="spec.egress[].toPorts[].ports[].endPort" data-path-key="|spec|egress[]|toPorts[]|ports[]|endPort|" data-parent-path="spec.egress[].toPorts[].ports" data-name="endPort" data-text="EndPort can only be an L4 port number. format: int32 minimum: 0 maximum: 65535">
+<div class="prop-leaf" data-prop-row data-path="spec.egress[].toPorts[].ports[].endPort" data-path-key="|spec|egress[]|toPorts[]|ports[]|endPort|" data-parent-path="spec.egress[].toPorts[].ports" data-name="endPort" data-text="A nonzero EndPort specifies the inclusive end of a range.
+It requires a numeric Port and must be greater than or equal to Port. format: int32 minimum: 0 maximum: 65535">
   <span class="prop-name">endPort</span>
   <span class="type-badge">integer</span>
-  <div class="leaf-desc">EndPort can only be an L4 port number.<div class="leaf-constraints">
+  <div class="leaf-desc">A nonzero EndPort specifies the inclusive end of a range.
+It requires a numeric Port and must be greater than or equal to Port.<div class="leaf-constraints">
 <div class="schema-constraint" title="format: int32"><span class="schema-constraint-label">format:</span> <code class="schema-constraint-value">int32</code></div></div><div class="leaf-constraints">
 <div class="schema-constraint" title="minimum: 0"><span class="schema-constraint-label">minimum:</span> <code class="schema-constraint-value">0</code></div></div><div class="leaf-constraints">
 <div class="schema-constraint" title="maximum: 65535"><span class="schema-constraint-label">maximum:</span> <code class="schema-constraint-value">65535</code></div></div>
@@ -1891,20 +1903,30 @@ operator is &#34;In&#34;, and the values array contains only &#34;value&#34;. Th
   </div>
 </div>
 </details>
-<div class="prop-leaf" data-prop-row data-path="spec.egressDeny[].toCIDRSet[].except" data-path-key="|spec|egressDeny[]|toCIDRSet[]|except|" data-parent-path="spec.egressDeny[].toCIDRSet" data-name="except" data-text="ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
-is not allowed to initiate connections to. These CIDR prefixes should be
-contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
-supported yet.
-These exceptions are only applied to the Cidr in this CIDRRule, and do not
-apply to any other CIDR prefixes in any other CIDRRules.">
+<div class="prop-leaf" data-prop-row data-path="spec.egressDeny[].toCIDRSet[].except" data-path-key="|spec|egressDeny[]|toCIDRSet[]|except|" data-parent-path="spec.egressDeny[].toCIDRSet" data-name="except" data-text="ExceptCIDRs is a list of IP blocks that this rule does not match, even
+though they fall within Cidr or the selected CiliumCIDRGroups.
+
+With Cidr, each entry must be contained within the prefix.
+With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
+every selected group without strict validation against prefixes in
+referenced objects: an entry outside the groups has no effect,
+and an entry that covers a group CIDR removes all of it.
+
+Exceptions apply only to this CIDRRule. Other rules can still match the
+same IP blocks.">
   <span class="prop-name">except</span>
   <span class="type-badge">[]string</span>
-  <div class="leaf-desc">ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
-is not allowed to initiate connections to. These CIDR prefixes should be
-contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
-supported yet.
-These exceptions are only applied to the Cidr in this CIDRRule, and do not
-apply to any other CIDR prefixes in any other CIDRRules.
+  <div class="leaf-desc">ExceptCIDRs is a list of IP blocks that this rule does not match, even
+though they fall within Cidr or the selected CiliumCIDRGroups.
+
+With Cidr, each entry must be contained within the prefix.
+With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
+every selected group without strict validation against prefixes in
+referenced objects: an entry outside the groups has no effect,
+and an entry that covers a group CIDR removes all of it.
+
+Exceptions apply only to this CIDRRule. Other rules can still match the
+same IP blocks.
   </div>
 </div>
   </div>
@@ -2164,10 +2186,12 @@ connections to destination port 8080/tcp</div>
 </summary>
 <div class="prop-content"><div class="prop-desc">Ports is a list of L4 port/protocol</div>
   <div class="prop-children">
-<div class="prop-leaf" data-prop-row data-path="spec.egressDeny[].toPorts[].ports[].endPort" data-path-key="|spec|egressDeny[]|toPorts[]|ports[]|endPort|" data-parent-path="spec.egressDeny[].toPorts[].ports" data-name="endPort" data-text="EndPort can only be an L4 port number. format: int32 minimum: 0 maximum: 65535">
+<div class="prop-leaf" data-prop-row data-path="spec.egressDeny[].toPorts[].ports[].endPort" data-path-key="|spec|egressDeny[]|toPorts[]|ports[]|endPort|" data-parent-path="spec.egressDeny[].toPorts[].ports" data-name="endPort" data-text="A nonzero EndPort specifies the inclusive end of a range.
+It requires a numeric Port and must be greater than or equal to Port. format: int32 minimum: 0 maximum: 65535">
   <span class="prop-name">endPort</span>
   <span class="type-badge">integer</span>
-  <div class="leaf-desc">EndPort can only be an L4 port number.<div class="leaf-constraints">
+  <div class="leaf-desc">A nonzero EndPort specifies the inclusive end of a range.
+It requires a numeric Port and must be greater than or equal to Port.<div class="leaf-constraints">
 <div class="schema-constraint" title="format: int32"><span class="schema-constraint-label">format:</span> <code class="schema-constraint-value">int32</code></div></div><div class="leaf-constraints">
 <div class="schema-constraint" title="minimum: 0"><span class="schema-constraint-label">minimum:</span> <code class="schema-constraint-value">0</code></div></div><div class="leaf-constraints">
 <div class="schema-constraint" title="maximum: 65535"><span class="schema-constraint-label">maximum:</span> <code class="schema-constraint-value">65535</code></div></div>
@@ -2616,20 +2640,30 @@ operator is &#34;In&#34;, and the values array contains only &#34;value&#34;. Th
   </div>
 </div>
 </details>
-<div class="prop-leaf" data-prop-row data-path="spec.ingress[].fromCIDRSet[].except" data-path-key="|spec|ingress[]|fromCIDRSet[]|except|" data-parent-path="spec.ingress[].fromCIDRSet" data-name="except" data-text="ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
-is not allowed to initiate connections to. These CIDR prefixes should be
-contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
-supported yet.
-These exceptions are only applied to the Cidr in this CIDRRule, and do not
-apply to any other CIDR prefixes in any other CIDRRules.">
+<div class="prop-leaf" data-prop-row data-path="spec.ingress[].fromCIDRSet[].except" data-path-key="|spec|ingress[]|fromCIDRSet[]|except|" data-parent-path="spec.ingress[].fromCIDRSet" data-name="except" data-text="ExceptCIDRs is a list of IP blocks that this rule does not match, even
+though they fall within Cidr or the selected CiliumCIDRGroups.
+
+With Cidr, each entry must be contained within the prefix.
+With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
+every selected group without strict validation against prefixes in
+referenced objects: an entry outside the groups has no effect,
+and an entry that covers a group CIDR removes all of it.
+
+Exceptions apply only to this CIDRRule. Other rules can still match the
+same IP blocks.">
   <span class="prop-name">except</span>
   <span class="type-badge">[]string</span>
-  <div class="leaf-desc">ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
-is not allowed to initiate connections to. These CIDR prefixes should be
-contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
-supported yet.
-These exceptions are only applied to the Cidr in this CIDRRule, and do not
-apply to any other CIDR prefixes in any other CIDRRules.
+  <div class="leaf-desc">ExceptCIDRs is a list of IP blocks that this rule does not match, even
+though they fall within Cidr or the selected CiliumCIDRGroups.
+
+With Cidr, each entry must be contained within the prefix.
+With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
+every selected group without strict validation against prefixes in
+referenced objects: an entry outside the groups has no effect,
+and an entry that covers a group CIDR removes all of it.
+
+Exceptions apply only to this CIDRRule. Other rules can still match the
+same IP blocks.
   </div>
 </div>
   </div>
@@ -3132,10 +3166,12 @@ exist.
 <div class="prop-content"><div class="prop-desc">Ports is a list of L4 port/protocol</div><div class="prop-constraints">
 <div class="schema-constraint" title="maxItems: 40"><span class="schema-constraint-label">maxItems:</span> <code class="schema-constraint-value">40</code></div></div>
   <div class="prop-children">
-<div class="prop-leaf" data-prop-row data-path="spec.ingress[].toPorts[].ports[].endPort" data-path-key="|spec|ingress[]|toPorts[]|ports[]|endPort|" data-parent-path="spec.ingress[].toPorts[].ports" data-name="endPort" data-text="EndPort can only be an L4 port number. format: int32 minimum: 0 maximum: 65535">
+<div class="prop-leaf" data-prop-row data-path="spec.ingress[].toPorts[].ports[].endPort" data-path-key="|spec|ingress[]|toPorts[]|ports[]|endPort|" data-parent-path="spec.ingress[].toPorts[].ports" data-name="endPort" data-text="A nonzero EndPort specifies the inclusive end of a range.
+It requires a numeric Port and must be greater than or equal to Port. format: int32 minimum: 0 maximum: 65535">
   <span class="prop-name">endPort</span>
   <span class="type-badge">integer</span>
-  <div class="leaf-desc">EndPort can only be an L4 port number.<div class="leaf-constraints">
+  <div class="leaf-desc">A nonzero EndPort specifies the inclusive end of a range.
+It requires a numeric Port and must be greater than or equal to Port.<div class="leaf-constraints">
 <div class="schema-constraint" title="format: int32"><span class="schema-constraint-label">format:</span> <code class="schema-constraint-value">int32</code></div></div><div class="leaf-constraints">
 <div class="schema-constraint" title="minimum: 0"><span class="schema-constraint-label">minimum:</span> <code class="schema-constraint-value">0</code></div></div><div class="leaf-constraints">
 <div class="schema-constraint" title="maximum: 65535"><span class="schema-constraint-label">maximum:</span> <code class="schema-constraint-value">65535</code></div></div>
@@ -3650,20 +3686,30 @@ operator is &#34;In&#34;, and the values array contains only &#34;value&#34;. Th
   </div>
 </div>
 </details>
-<div class="prop-leaf" data-prop-row data-path="spec.ingressDeny[].fromCIDRSet[].except" data-path-key="|spec|ingressDeny[]|fromCIDRSet[]|except|" data-parent-path="spec.ingressDeny[].fromCIDRSet" data-name="except" data-text="ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
-is not allowed to initiate connections to. These CIDR prefixes should be
-contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
-supported yet.
-These exceptions are only applied to the Cidr in this CIDRRule, and do not
-apply to any other CIDR prefixes in any other CIDRRules.">
+<div class="prop-leaf" data-prop-row data-path="spec.ingressDeny[].fromCIDRSet[].except" data-path-key="|spec|ingressDeny[]|fromCIDRSet[]|except|" data-parent-path="spec.ingressDeny[].fromCIDRSet" data-name="except" data-text="ExceptCIDRs is a list of IP blocks that this rule does not match, even
+though they fall within Cidr or the selected CiliumCIDRGroups.
+
+With Cidr, each entry must be contained within the prefix.
+With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
+every selected group without strict validation against prefixes in
+referenced objects: an entry outside the groups has no effect,
+and an entry that covers a group CIDR removes all of it.
+
+Exceptions apply only to this CIDRRule. Other rules can still match the
+same IP blocks.">
   <span class="prop-name">except</span>
   <span class="type-badge">[]string</span>
-  <div class="leaf-desc">ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
-is not allowed to initiate connections to. These CIDR prefixes should be
-contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
-supported yet.
-These exceptions are only applied to the Cidr in this CIDRRule, and do not
-apply to any other CIDR prefixes in any other CIDRRules.
+  <div class="leaf-desc">ExceptCIDRs is a list of IP blocks that this rule does not match, even
+though they fall within Cidr or the selected CiliumCIDRGroups.
+
+With Cidr, each entry must be contained within the prefix.
+With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
+every selected group without strict validation against prefixes in
+referenced objects: an entry outside the groups has no effect,
+and an entry that covers a group CIDR removes all of it.
+
+Exceptions apply only to this CIDRRule. Other rules can still match the
+same IP blocks.
   </div>
 </div>
   </div>
@@ -4014,10 +4060,12 @@ connections on port 80/tcp.</div>
 </summary>
 <div class="prop-content"><div class="prop-desc">Ports is a list of L4 port/protocol</div>
   <div class="prop-children">
-<div class="prop-leaf" data-prop-row data-path="spec.ingressDeny[].toPorts[].ports[].endPort" data-path-key="|spec|ingressDeny[]|toPorts[]|ports[]|endPort|" data-parent-path="spec.ingressDeny[].toPorts[].ports" data-name="endPort" data-text="EndPort can only be an L4 port number. format: int32 minimum: 0 maximum: 65535">
+<div class="prop-leaf" data-prop-row data-path="spec.ingressDeny[].toPorts[].ports[].endPort" data-path-key="|spec|ingressDeny[]|toPorts[]|ports[]|endPort|" data-parent-path="spec.ingressDeny[].toPorts[].ports" data-name="endPort" data-text="A nonzero EndPort specifies the inclusive end of a range.
+It requires a numeric Port and must be greater than or equal to Port. format: int32 minimum: 0 maximum: 65535">
   <span class="prop-name">endPort</span>
   <span class="type-badge">integer</span>
-  <div class="leaf-desc">EndPort can only be an L4 port number.<div class="leaf-constraints">
+  <div class="leaf-desc">A nonzero EndPort specifies the inclusive end of a range.
+It requires a numeric Port and must be greater than or equal to Port.<div class="leaf-constraints">
 <div class="schema-constraint" title="format: int32"><span class="schema-constraint-label">format:</span> <code class="schema-constraint-value">int32</code></div></div><div class="leaf-constraints">
 <div class="schema-constraint" title="minimum: 0"><span class="schema-constraint-label">minimum:</span> <code class="schema-constraint-value">0</code></div></div><div class="leaf-constraints">
 <div class="schema-constraint" title="maximum: 65535"><span class="schema-constraint-label">maximum:</span> <code class="schema-constraint-value">65535</code></div></div>
@@ -4448,20 +4496,30 @@ operator is &#34;In&#34;, and the values array contains only &#34;value&#34;. Th
   </div>
 </div>
 </details>
-<div class="prop-leaf" data-prop-row data-path="specs[].egress[].toCIDRSet[].except" data-path-key="|specs[]|egress[]|toCIDRSet[]|except|" data-parent-path="specs[].egress[].toCIDRSet" data-name="except" data-text="ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
-is not allowed to initiate connections to. These CIDR prefixes should be
-contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
-supported yet.
-These exceptions are only applied to the Cidr in this CIDRRule, and do not
-apply to any other CIDR prefixes in any other CIDRRules.">
+<div class="prop-leaf" data-prop-row data-path="specs[].egress[].toCIDRSet[].except" data-path-key="|specs[]|egress[]|toCIDRSet[]|except|" data-parent-path="specs[].egress[].toCIDRSet" data-name="except" data-text="ExceptCIDRs is a list of IP blocks that this rule does not match, even
+though they fall within Cidr or the selected CiliumCIDRGroups.
+
+With Cidr, each entry must be contained within the prefix.
+With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
+every selected group without strict validation against prefixes in
+referenced objects: an entry outside the groups has no effect,
+and an entry that covers a group CIDR removes all of it.
+
+Exceptions apply only to this CIDRRule. Other rules can still match the
+same IP blocks.">
   <span class="prop-name">except</span>
   <span class="type-badge">[]string</span>
-  <div class="leaf-desc">ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
-is not allowed to initiate connections to. These CIDR prefixes should be
-contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
-supported yet.
-These exceptions are only applied to the Cidr in this CIDRRule, and do not
-apply to any other CIDR prefixes in any other CIDRRules.
+  <div class="leaf-desc">ExceptCIDRs is a list of IP blocks that this rule does not match, even
+though they fall within Cidr or the selected CiliumCIDRGroups.
+
+With Cidr, each entry must be contained within the prefix.
+With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
+every selected group without strict validation against prefixes in
+referenced objects: an entry outside the groups has no effect,
+and an entry that covers a group CIDR removes all of it.
+
+Exceptions apply only to this CIDRRule. Other rules can still match the
+same IP blocks.
   </div>
 </div>
   </div>
@@ -4961,10 +5019,12 @@ exist.
 <div class="prop-content"><div class="prop-desc">Ports is a list of L4 port/protocol</div><div class="prop-constraints">
 <div class="schema-constraint" title="maxItems: 40"><span class="schema-constraint-label">maxItems:</span> <code class="schema-constraint-value">40</code></div></div>
   <div class="prop-children">
-<div class="prop-leaf" data-prop-row data-path="specs[].egress[].toPorts[].ports[].endPort" data-path-key="|specs[]|egress[]|toPorts[]|ports[]|endPort|" data-parent-path="specs[].egress[].toPorts[].ports" data-name="endPort" data-text="EndPort can only be an L4 port number. format: int32 minimum: 0 maximum: 65535">
+<div class="prop-leaf" data-prop-row data-path="specs[].egress[].toPorts[].ports[].endPort" data-path-key="|specs[]|egress[]|toPorts[]|ports[]|endPort|" data-parent-path="specs[].egress[].toPorts[].ports" data-name="endPort" data-text="A nonzero EndPort specifies the inclusive end of a range.
+It requires a numeric Port and must be greater than or equal to Port. format: int32 minimum: 0 maximum: 65535">
   <span class="prop-name">endPort</span>
   <span class="type-badge">integer</span>
-  <div class="leaf-desc">EndPort can only be an L4 port number.<div class="leaf-constraints">
+  <div class="leaf-desc">A nonzero EndPort specifies the inclusive end of a range.
+It requires a numeric Port and must be greater than or equal to Port.<div class="leaf-constraints">
 <div class="schema-constraint" title="format: int32"><span class="schema-constraint-label">format:</span> <code class="schema-constraint-value">int32</code></div></div><div class="leaf-constraints">
 <div class="schema-constraint" title="minimum: 0"><span class="schema-constraint-label">minimum:</span> <code class="schema-constraint-value">0</code></div></div><div class="leaf-constraints">
 <div class="schema-constraint" title="maximum: 65535"><span class="schema-constraint-label">maximum:</span> <code class="schema-constraint-value">65535</code></div></div>
@@ -5673,20 +5733,30 @@ operator is &#34;In&#34;, and the values array contains only &#34;value&#34;. Th
   </div>
 </div>
 </details>
-<div class="prop-leaf" data-prop-row data-path="specs[].egressDeny[].toCIDRSet[].except" data-path-key="|specs[]|egressDeny[]|toCIDRSet[]|except|" data-parent-path="specs[].egressDeny[].toCIDRSet" data-name="except" data-text="ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
-is not allowed to initiate connections to. These CIDR prefixes should be
-contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
-supported yet.
-These exceptions are only applied to the Cidr in this CIDRRule, and do not
-apply to any other CIDR prefixes in any other CIDRRules.">
+<div class="prop-leaf" data-prop-row data-path="specs[].egressDeny[].toCIDRSet[].except" data-path-key="|specs[]|egressDeny[]|toCIDRSet[]|except|" data-parent-path="specs[].egressDeny[].toCIDRSet" data-name="except" data-text="ExceptCIDRs is a list of IP blocks that this rule does not match, even
+though they fall within Cidr or the selected CiliumCIDRGroups.
+
+With Cidr, each entry must be contained within the prefix.
+With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
+every selected group without strict validation against prefixes in
+referenced objects: an entry outside the groups has no effect,
+and an entry that covers a group CIDR removes all of it.
+
+Exceptions apply only to this CIDRRule. Other rules can still match the
+same IP blocks.">
   <span class="prop-name">except</span>
   <span class="type-badge">[]string</span>
-  <div class="leaf-desc">ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
-is not allowed to initiate connections to. These CIDR prefixes should be
-contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
-supported yet.
-These exceptions are only applied to the Cidr in this CIDRRule, and do not
-apply to any other CIDR prefixes in any other CIDRRules.
+  <div class="leaf-desc">ExceptCIDRs is a list of IP blocks that this rule does not match, even
+though they fall within Cidr or the selected CiliumCIDRGroups.
+
+With Cidr, each entry must be contained within the prefix.
+With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
+every selected group without strict validation against prefixes in
+referenced objects: an entry outside the groups has no effect,
+and an entry that covers a group CIDR removes all of it.
+
+Exceptions apply only to this CIDRRule. Other rules can still match the
+same IP blocks.
   </div>
 </div>
   </div>
@@ -5946,10 +6016,12 @@ connections to destination port 8080/tcp</div>
 </summary>
 <div class="prop-content"><div class="prop-desc">Ports is a list of L4 port/protocol</div>
   <div class="prop-children">
-<div class="prop-leaf" data-prop-row data-path="specs[].egressDeny[].toPorts[].ports[].endPort" data-path-key="|specs[]|egressDeny[]|toPorts[]|ports[]|endPort|" data-parent-path="specs[].egressDeny[].toPorts[].ports" data-name="endPort" data-text="EndPort can only be an L4 port number. format: int32 minimum: 0 maximum: 65535">
+<div class="prop-leaf" data-prop-row data-path="specs[].egressDeny[].toPorts[].ports[].endPort" data-path-key="|specs[]|egressDeny[]|toPorts[]|ports[]|endPort|" data-parent-path="specs[].egressDeny[].toPorts[].ports" data-name="endPort" data-text="A nonzero EndPort specifies the inclusive end of a range.
+It requires a numeric Port and must be greater than or equal to Port. format: int32 minimum: 0 maximum: 65535">
   <span class="prop-name">endPort</span>
   <span class="type-badge">integer</span>
-  <div class="leaf-desc">EndPort can only be an L4 port number.<div class="leaf-constraints">
+  <div class="leaf-desc">A nonzero EndPort specifies the inclusive end of a range.
+It requires a numeric Port and must be greater than or equal to Port.<div class="leaf-constraints">
 <div class="schema-constraint" title="format: int32"><span class="schema-constraint-label">format:</span> <code class="schema-constraint-value">int32</code></div></div><div class="leaf-constraints">
 <div class="schema-constraint" title="minimum: 0"><span class="schema-constraint-label">minimum:</span> <code class="schema-constraint-value">0</code></div></div><div class="leaf-constraints">
 <div class="schema-constraint" title="maximum: 65535"><span class="schema-constraint-label">maximum:</span> <code class="schema-constraint-value">65535</code></div></div>
@@ -6398,20 +6470,30 @@ operator is &#34;In&#34;, and the values array contains only &#34;value&#34;. Th
   </div>
 </div>
 </details>
-<div class="prop-leaf" data-prop-row data-path="specs[].ingress[].fromCIDRSet[].except" data-path-key="|specs[]|ingress[]|fromCIDRSet[]|except|" data-parent-path="specs[].ingress[].fromCIDRSet" data-name="except" data-text="ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
-is not allowed to initiate connections to. These CIDR prefixes should be
-contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
-supported yet.
-These exceptions are only applied to the Cidr in this CIDRRule, and do not
-apply to any other CIDR prefixes in any other CIDRRules.">
+<div class="prop-leaf" data-prop-row data-path="specs[].ingress[].fromCIDRSet[].except" data-path-key="|specs[]|ingress[]|fromCIDRSet[]|except|" data-parent-path="specs[].ingress[].fromCIDRSet" data-name="except" data-text="ExceptCIDRs is a list of IP blocks that this rule does not match, even
+though they fall within Cidr or the selected CiliumCIDRGroups.
+
+With Cidr, each entry must be contained within the prefix.
+With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
+every selected group without strict validation against prefixes in
+referenced objects: an entry outside the groups has no effect,
+and an entry that covers a group CIDR removes all of it.
+
+Exceptions apply only to this CIDRRule. Other rules can still match the
+same IP blocks.">
   <span class="prop-name">except</span>
   <span class="type-badge">[]string</span>
-  <div class="leaf-desc">ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
-is not allowed to initiate connections to. These CIDR prefixes should be
-contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
-supported yet.
-These exceptions are only applied to the Cidr in this CIDRRule, and do not
-apply to any other CIDR prefixes in any other CIDRRules.
+  <div class="leaf-desc">ExceptCIDRs is a list of IP blocks that this rule does not match, even
+though they fall within Cidr or the selected CiliumCIDRGroups.
+
+With Cidr, each entry must be contained within the prefix.
+With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
+every selected group without strict validation against prefixes in
+referenced objects: an entry outside the groups has no effect,
+and an entry that covers a group CIDR removes all of it.
+
+Exceptions apply only to this CIDRRule. Other rules can still match the
+same IP blocks.
   </div>
 </div>
   </div>
@@ -6914,10 +6996,12 @@ exist.
 <div class="prop-content"><div class="prop-desc">Ports is a list of L4 port/protocol</div><div class="prop-constraints">
 <div class="schema-constraint" title="maxItems: 40"><span class="schema-constraint-label">maxItems:</span> <code class="schema-constraint-value">40</code></div></div>
   <div class="prop-children">
-<div class="prop-leaf" data-prop-row data-path="specs[].ingress[].toPorts[].ports[].endPort" data-path-key="|specs[]|ingress[]|toPorts[]|ports[]|endPort|" data-parent-path="specs[].ingress[].toPorts[].ports" data-name="endPort" data-text="EndPort can only be an L4 port number. format: int32 minimum: 0 maximum: 65535">
+<div class="prop-leaf" data-prop-row data-path="specs[].ingress[].toPorts[].ports[].endPort" data-path-key="|specs[]|ingress[]|toPorts[]|ports[]|endPort|" data-parent-path="specs[].ingress[].toPorts[].ports" data-name="endPort" data-text="A nonzero EndPort specifies the inclusive end of a range.
+It requires a numeric Port and must be greater than or equal to Port. format: int32 minimum: 0 maximum: 65535">
   <span class="prop-name">endPort</span>
   <span class="type-badge">integer</span>
-  <div class="leaf-desc">EndPort can only be an L4 port number.<div class="leaf-constraints">
+  <div class="leaf-desc">A nonzero EndPort specifies the inclusive end of a range.
+It requires a numeric Port and must be greater than or equal to Port.<div class="leaf-constraints">
 <div class="schema-constraint" title="format: int32"><span class="schema-constraint-label">format:</span> <code class="schema-constraint-value">int32</code></div></div><div class="leaf-constraints">
 <div class="schema-constraint" title="minimum: 0"><span class="schema-constraint-label">minimum:</span> <code class="schema-constraint-value">0</code></div></div><div class="leaf-constraints">
 <div class="schema-constraint" title="maximum: 65535"><span class="schema-constraint-label">maximum:</span> <code class="schema-constraint-value">65535</code></div></div>
@@ -7432,20 +7516,30 @@ operator is &#34;In&#34;, and the values array contains only &#34;value&#34;. Th
   </div>
 </div>
 </details>
-<div class="prop-leaf" data-prop-row data-path="specs[].ingressDeny[].fromCIDRSet[].except" data-path-key="|specs[]|ingressDeny[]|fromCIDRSet[]|except|" data-parent-path="specs[].ingressDeny[].fromCIDRSet" data-name="except" data-text="ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
-is not allowed to initiate connections to. These CIDR prefixes should be
-contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
-supported yet.
-These exceptions are only applied to the Cidr in this CIDRRule, and do not
-apply to any other CIDR prefixes in any other CIDRRules.">
+<div class="prop-leaf" data-prop-row data-path="specs[].ingressDeny[].fromCIDRSet[].except" data-path-key="|specs[]|ingressDeny[]|fromCIDRSet[]|except|" data-parent-path="specs[].ingressDeny[].fromCIDRSet" data-name="except" data-text="ExceptCIDRs is a list of IP blocks that this rule does not match, even
+though they fall within Cidr or the selected CiliumCIDRGroups.
+
+With Cidr, each entry must be contained within the prefix.
+With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
+every selected group without strict validation against prefixes in
+referenced objects: an entry outside the groups has no effect,
+and an entry that covers a group CIDR removes all of it.
+
+Exceptions apply only to this CIDRRule. Other rules can still match the
+same IP blocks.">
   <span class="prop-name">except</span>
   <span class="type-badge">[]string</span>
-  <div class="leaf-desc">ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
-is not allowed to initiate connections to. These CIDR prefixes should be
-contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
-supported yet.
-These exceptions are only applied to the Cidr in this CIDRRule, and do not
-apply to any other CIDR prefixes in any other CIDRRules.
+  <div class="leaf-desc">ExceptCIDRs is a list of IP blocks that this rule does not match, even
+though they fall within Cidr or the selected CiliumCIDRGroups.
+
+With Cidr, each entry must be contained within the prefix.
+With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
+every selected group without strict validation against prefixes in
+referenced objects: an entry outside the groups has no effect,
+and an entry that covers a group CIDR removes all of it.
+
+Exceptions apply only to this CIDRRule. Other rules can still match the
+same IP blocks.
   </div>
 </div>
   </div>
@@ -7796,10 +7890,12 @@ connections on port 80/tcp.</div>
 </summary>
 <div class="prop-content"><div class="prop-desc">Ports is a list of L4 port/protocol</div>
   <div class="prop-children">
-<div class="prop-leaf" data-prop-row data-path="specs[].ingressDeny[].toPorts[].ports[].endPort" data-path-key="|specs[]|ingressDeny[]|toPorts[]|ports[]|endPort|" data-parent-path="specs[].ingressDeny[].toPorts[].ports" data-name="endPort" data-text="EndPort can only be an L4 port number. format: int32 minimum: 0 maximum: 65535">
+<div class="prop-leaf" data-prop-row data-path="specs[].ingressDeny[].toPorts[].ports[].endPort" data-path-key="|specs[]|ingressDeny[]|toPorts[]|ports[]|endPort|" data-parent-path="specs[].ingressDeny[].toPorts[].ports" data-name="endPort" data-text="A nonzero EndPort specifies the inclusive end of a range.
+It requires a numeric Port and must be greater than or equal to Port. format: int32 minimum: 0 maximum: 65535">
   <span class="prop-name">endPort</span>
   <span class="type-badge">integer</span>
-  <div class="leaf-desc">EndPort can only be an L4 port number.<div class="leaf-constraints">
+  <div class="leaf-desc">A nonzero EndPort specifies the inclusive end of a range.
+It requires a numeric Port and must be greater than or equal to Port.<div class="leaf-constraints">
 <div class="schema-constraint" title="format: int32"><span class="schema-constraint-label">format:</span> <code class="schema-constraint-value">int32</code></div></div><div class="leaf-constraints">
 <div class="schema-constraint" title="minimum: 0"><span class="schema-constraint-label">minimum:</span> <code class="schema-constraint-value">0</code></div></div><div class="leaf-constraints">
 <div class="schema-constraint" title="maximum: 65535"><span class="schema-constraint-label">maximum:</span> <code class="schema-constraint-value">65535</code></div></div>
