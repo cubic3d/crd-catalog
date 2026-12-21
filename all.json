@@ -783,31 +783,6 @@
           "properties": {
             "apiVersion": {
               "enum": [
-                "external-secrets.io/v1beta1"
-              ]
-            },
-            "kind": {
-              "enum": [
-                "ClusterExternalSecret"
-              ]
-            }
-          },
-          "required": [
-            "apiVersion",
-            "kind"
-          ]
-        },
-        {
-          "$ref": "external-secrets.io/clusterexternalsecret_v1beta1.json"
-        }
-      ]
-    },
-    {
-      "allOf": [
-        {
-          "properties": {
-            "apiVersion": {
-              "enum": [
                 "external-secrets.io/v1alpha1"
               ]
             },
@@ -858,31 +833,6 @@
           "properties": {
             "apiVersion": {
               "enum": [
-                "external-secrets.io/v1beta1"
-              ]
-            },
-            "kind": {
-              "enum": [
-                "ClusterSecretStore"
-              ]
-            }
-          },
-          "required": [
-            "apiVersion",
-            "kind"
-          ]
-        },
-        {
-          "$ref": "external-secrets.io/clustersecretstore_v1beta1.json"
-        }
-      ]
-    },
-    {
-      "allOf": [
-        {
-          "properties": {
-            "apiVersion": {
-              "enum": [
                 "external-secrets.io/v1"
               ]
             },
@@ -899,31 +849,6 @@
         },
         {
           "$ref": "external-secrets.io/externalsecret_v1.json"
-        }
-      ]
-    },
-    {
-      "allOf": [
-        {
-          "properties": {
-            "apiVersion": {
-              "enum": [
-                "external-secrets.io/v1beta1"
-              ]
-            },
-            "kind": {
-              "enum": [
-                "ExternalSecret"
-              ]
-            }
-          },
-          "required": [
-            "apiVersion",
-            "kind"
-          ]
-        },
-        {
-          "$ref": "external-secrets.io/externalsecret_v1beta1.json"
         }
       ]
     },
@@ -974,31 +899,6 @@
         },
         {
           "$ref": "external-secrets.io/secretstore_v1.json"
-        }
-      ]
-    },
-    {
-      "allOf": [
-        {
-          "properties": {
-            "apiVersion": {
-              "enum": [
-                "external-secrets.io/v1beta1"
-              ]
-            },
-            "kind": {
-              "enum": [
-                "SecretStore"
-              ]
-            }
-          },
-          "required": [
-            "apiVersion",
-            "kind"
-          ]
-        },
-        {
-          "$ref": "external-secrets.io/secretstore_v1beta1.json"
         }
       ]
     },
